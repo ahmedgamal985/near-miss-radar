@@ -4,6 +4,7 @@ import { dateTime, plural, timeAgo } from './format';
 import type { RiskContextView, RiskStoryView, StoryReport } from './types';
 import { RiskContextCard } from './RiskContext';
 import { FixPhotosCard } from './FixPhotos';
+import { markTour } from './tour';
 import { Dialog, ErrorBanner, Icon, LevelBadge, Skeleton } from './ui';
 
 function ReportCard({ r }: { r: StoryReport }) {
@@ -84,6 +85,7 @@ export function RiskStory({ clusterId, onBack, isAdmin = false, onOpenSettings }
       (c) => {
         if (!live) return;
         setCtx(c);
+        if (c.status === 'ok') markTour('context');
         // Suggest whoever fixed this hazard here before.
         const first = c.people.find((p) => p.reason.startsWith('Fixed'));
         if (first) setAssignee(first.accountId);
@@ -99,6 +101,7 @@ export function RiskStory({ clusterId, onBack, isAdmin = false, onOpenSettings }
     try {
       setStory(await api.riskStory(clusterId));
       setError(null);
+      markTour('story');
     } catch (e) {
       setError((e as Error).message);
     }
@@ -217,7 +220,7 @@ export function RiskStory({ clusterId, onBack, isAdmin = false, onOpenSettings }
             <button
               className={`btn ${r.level === 'high' ? 'danger' : 'primary'}`}
               disabled={busy}
-              onClick={() => act(() => api.startFix(clusterId, assignee || undefined), 'Fix task created and linked to every report.')}
+              onClick={() => act(async () => { await api.startFix(clusterId, assignee || undefined); markTour('fix'); }, 'Fix task created and linked to every report.')}
             >
               {busy ? 'Working…' : 'Close area and create fix task'}
             </button>

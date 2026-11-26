@@ -11,7 +11,9 @@ Built for **Codegeist 2026: Apps for Specialized Industries**.
 ## Highlights
 
 - **Measured, not claimed.** A labelled set of 100 reports in five languages, full of hard cases, runs through the production pipeline on every test run, including **the real production model's recorded answers: 100% linking precision, 0 mixed-up risks, 95.7% recall, every non-hazard filtered out**. It also reports the rules alone (100% / 100%) and the worst case with no AI (92% precision). Results and method: [eval/RESULTS.md](eval/RESULTS.md).
-- **The worker's language.** The QR report and status pages speak English, Arabic, Urdu, Hindi and Bengali (picked from the phone, right-to-left where needed), and reports can be written in any language.
+- **The worker's language.** The QR report and status pages speak English, Arabic, Urdu, Hindi, Bengali, Nepali and Tagalog (picked from the phone, right-to-left where needed), and reports can be written in any language.
+- **Grounded in safety practice.** Each feature maps to OSHA's Recommended Practices and ISO 45001 (anonymous near-miss reporting, removing language barriers, grouping incidents into trends, verified corrective action): [docs/STANDARDS.md](docs/STANDARDS.md).
+- **A two-minute tour for first-time users** on the demo site, ticking itself off as you try each step.
 - **Context from Teamwork Graph.** Each risk story shows related work in the safety space and in the spaces of linked teams, a **"Fixed here before"** warning when the hazard came back after a fix, the procedure to follow with its owner, and the people to involve. The fix task can be assigned in one click to whoever fixed it last time.
 - **Proof, not promises.** A fix task can't close the risk without a photo; the risk story then shows the hazard as reported next to the photo of the fix.
 - **The worker closes the loop.** The reporter's status page says "Fixed. Thank you." and, if the hazard is back, one tap on "Yes, it's still there" reopens the risk as a recurrence.

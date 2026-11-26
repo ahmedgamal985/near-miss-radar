@@ -4,6 +4,7 @@ import { hours, plural, timeAgo } from './format';
 import type { RadarView, RiskCard, RiskLevel } from './types';
 import { Empty, ErrorBanner, Icon, LevelBadge, Skeleton } from './ui';
 import { DEMO_COORDS, PlanCanvas, type PlanMarker } from './SitePlanMap';
+import { TourCard } from './TourCard';
 
 const REFRESH_MS = 30_000;
 
@@ -227,6 +228,7 @@ export function Radar({ siteId, onOpenRisk }: { siteId: string; onOpenRisk: (clu
   return (
     <div>
       {error && <ErrorBanner message={error} onRetry={load} />}
+      <TourCard radar={radar} onOpenRisk={onOpenRisk} />
       <div className="kpis">
         <div className="kpi">
           <span>Open high risks</span>
