@@ -17,6 +17,9 @@ if grep -rIl --exclude-dir=.git -E "signature=A[Y]|xi-api-k[e]y|sk-[A-Za-z0-9]{2
 fi
 cd "$OUT"
 [ -d .git ] || { git init -q -b main; git remote add origin "$REMOTE"; }
+# Never publish a work email: commit with the GitHub noreply address of the account.
+git config --local user.name "Ahmed Gamal"
+git config --local user.email "$(gh api user --jq .id)+$(gh api user --jq .login)@users.noreply.github.com"
 git add -A
 git commit -q -m "Sync from the development repo ($(date -u +%Y-%m-%d))" || echo "Nothing new to publish."
 git push -q origin main
