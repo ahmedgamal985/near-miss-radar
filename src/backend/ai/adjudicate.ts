@@ -8,7 +8,9 @@ const TOOL_NAME = 'record_verdict';
 
 const VerdictSchema = z.object({
   sameHazard: z.boolean(),
-  reason: z.string().trim().max(200),
+  // The model often explains in more than 200 characters. Rejecting long reasons silently turned
+  // every verdict into "separate" (found by the real-AI evaluation), so keep the verdict and trim.
+  reason: z.string().trim().transform((r) => r.slice(0, 300)),
 });
 
 function describe(r: Report): string {
@@ -23,7 +25,7 @@ export function buildAdjudicationPrompt(report: Report, clusterMembers: readonly
   return {
     model: ADJUDICATION_MODEL,
     temperature: 0,
-    max_completion_tokens: 200,
+    max_completion_tokens: 400,
     messages: [
       {
         role: 'system',

@@ -1,15 +1,15 @@
 import { writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { EVAL_REPORTS } from './dataset';
-import { runEval, type EvalResult } from './evaluate';
+import { loadCassette, runEval, type EvalResult } from './evaluate';
 
 const p = (x: number) => `${(x * 100).toFixed(1)}%`;
 
-function table(rules: EvalResult, offline: EvalResult): string {
-  const row = (label: string, f: (r: EvalResult) => string) => `| ${label} | ${f(rules)} | ${f(offline)} |`;
+function table(cols: Array<[string, EvalResult]>): string {
+  const row = (label: string, f: (r: EvalResult) => string) => `| ${label} | ${cols.map(([, r]) => f(r)).join(' | ')} |`;
   return [
-    '| Metric | Linking rules (correct classification, cautious AI check) | Whole pipeline with the AI switched off |',
-    '|---|---|---|',
+    `| Metric | ${cols.map(([h]) => h).join(' | ')} |`,
+    `|---|${cols.map(() => '---').join('|')}|`,
     row('Linking precision (pairs of reports put together that really are the same hazard)', (r) => p(r.pairPrecision)),
     row('Linking recall (pairs of reports of the same hazard that were put together)', (r) => p(r.pairRecall)),
     row('Risk stories mixing two different hazards', (r) => String(r.wrongMerges)),
@@ -30,11 +30,16 @@ describe('linking accuracy on the labelled evaluation set', () => {
     expect(new Set(EVAL_REPORTS.map((r) => r.lang)).size).toBe(5);
   });
 
-  it('keeps linking precise and never mixes hazards when the classification is right', async () => {
+  it('keeps linking precise and never mixes hazards, with the real AI, with correct classification and with no AI', async () => {
+    const ai = await runEval('ai');
     const rules = await runEval('rules');
     const offline = await runEval('offline');
-    if (process.env.EVAL_PRINT) console.log(JSON.stringify({ rules, offline }, null, 1));
     // Regression guard: these are the numbers published in eval/RESULTS.md.
+    expect(ai.aiCallsMissing).toBe(0); // every model call replays a recorded real answer
+    expect(ai.pairPrecision).toBe(1);
+    expect(ai.wrongMerges).toBe(0);
+    expect(ai.pairRecall).toBeGreaterThanOrEqual(0.95);
+    expect(ai.nonHazardsFiltered).toBe(ai.nonHazards);
     expect(rules.wrongMerges).toBe(0);
     expect(rules.pairPrecision).toBe(1);
     expect(rules.pairRecall).toBe(1);
@@ -59,28 +64,39 @@ the same equipment in different places (scaffolds at Gate 4 and on Floor 3, fork
 slip and fall hazards side by side, repeat reports from the same phone, and messages that aren't hazards at all.
 The data is in [dataset.ts](dataset.ts) and the method in [evaluate.ts](evaluate.ts).
 
-Two honest conditions, run through the same pipeline code as production:
+Three conditions, all run through the same pipeline code as production:
 
-- **Linking rules**: each report gets a correct classification (the AI's job), and the borderline "same hazard?" AI check
-  always answers "separate", its most cautious answer. This isolates the rules that decide which reports belong together.
-- **AI switched off**: the whole pipeline with no AI at all, so the multilingual keyword fallback classifies every report.
+- **Real AI (production)**: the whole pipeline with the production model (Forge LLM, Claude) translating, classifying and making
+  the borderline "same hazard?" calls. Its ${Object.keys(loadCassette()).length} answers were recorded once and are replayed from
+  [llm-cassette.json](llm-cassette.json) on every test run, so anyone can reproduce these numbers without calling the model.
+- **Linking rules**: each report gets a correct classification, and the borderline AI check always answers "separate",
+  its most cautious answer. This isolates the rules that decide which reports belong together.
+- **AI switched off**: no AI at all, so the multilingual keyword fallback classifies every report.
   This is the worst case (AI down or over its daily budget).
 
-${table(rules, offline)}
+${table([
+  ['Real AI (production)', ai],
+  ['Linking rules (correct classification, cautious AI check)', rules],
+  ['AI switched off', offline],
+])}
 ${offline.mergeDetails.length ? `\nWith the AI switched off, the mixed stories were: ${offline.mergeDetails.map((d) => `*${d}*`).join('; ')}.\n` : ''}
 **How to read it.**
 
-- With a correct classification, the rules reproduced every hazard exactly and never mixed two hazards. ${rules.adjudications} borderline pairs
-  (related equipment in the same place, such as the Gate 4 scaffold and the ladder next to it) went to the AI check instead of being
-  linked automatically, and its cautious "separate" answer kept them apart.
+- **With the real AI, no two different hazards were ever put in one risk story** (${p(ai.pairPrecision)} precision), every non-hazard
+  was kept out, and ${p(ai.pairRecall)} of same-hazard pairs were linked. The AI check answered ${ai.adjudications} borderline questions, mostly
+  correctly refusing to merge different hazards in the same place (the Gate 4 scaffold and the ladder next to it, oil by the stairs and
+  an open hole on the same floor).
+- **What the evaluation found and fixed.** The first runs exposed three real problems, now fixed and guarded by this test:
+  related equipment in the same place was linked automatically (5 mixed stories); the AI check was asked about the most dangerous
+  nearby risks instead of the closest matches; and every "same hazard" answer was discarded because the model's explanation was
+  longer than the code accepted. Recall with the real AI went from 81% to ${p(ai.pairRecall)} with precision unchanged at 100%.
 - With no AI at all, linking stays precise (${p(offline.pairPrecision)}) because two reports must share a place *and* name the same
-  equipment before they are linked; recall drops because the keywords miss some phrasings, so those reports wait as separate risks.
-- Offline, nothing is thrown away: a message the keywords can't classify is kept as a low-level risk for a person to review,
-  because dropping a real hazard is worse than showing a canteen complaint. With a correct classification, all non-hazards were kept out.
+  equipment; recall drops because keywords miss some phrasings. Nothing is thrown away offline: unclassified messages wait as
+  low-level risks for a person to review, because dropping a real hazard is worse than showing a canteen complaint.
 
 Run it: \`EVAL_WRITE=1 npx vitest run eval\` (the numbers are also checked on every test run).
 `,
       );
     }
-  });
+  }, 120_000);
 });

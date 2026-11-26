@@ -357,22 +357,37 @@ describe('status page', () => {
   });
 });
 
+const scriptsOf = (html: string) => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]!);
+
 describe('report page script', () => {
   it('renders a script that parses and sends a submission id', async () => {
     const { reportPage } = await import('../src/backend/intake/page');
     const html = reportPage(SITE, 'gate-4');
-    const script = html.slice(html.indexOf('<script>') + 8, html.indexOf('</script>'));
-    expect(() => new Function(script)).not.toThrow();
-    expect(script).toContain('submission:SUB');
+    const scripts = scriptsOf(html);
+    for (const sc of scripts) expect(() => new Function(sc)).not.toThrow();
+    expect(scripts.join(' ')).toContain('submission:SUB');
     expect(html).toContain('class="vh"');
   });
 
   it('renders a "Still there?" script on fixed reports only, and it parses', async () => {
     const { statusPage } = await import('../src/backend/intake/page');
     const fixed = statusPage(SITE, 'K7Q2M9', 'fixed');
-    const script = fixed.slice(fixed.indexOf('<script>') + 8, fixed.indexOf('</script>'));
-    expect(() => new Function(script)).not.toThrow();
-    expect(script).toContain('stillThere:CFG.code');
-    expect(statusPage(SITE, 'K7Q2M9', 'fixing')).not.toContain('<script>');
+    for (const sc of scriptsOf(fixed)) expect(() => new Function(sc)).not.toThrow();
+    expect(scriptsOf(fixed).join(' ')).toContain('stillThere:CFG.code');
+    expect(statusPage(SITE, 'K7Q2M9', 'fixing')).not.toContain('stillThere');
+  });
+
+  it("speaks the workers' languages: every text has a translation, and Arabic and Urdu read right to left", async () => {
+    const { T, LANGS } = await import('../src/backend/intake/i18n');
+    const { reportPage, statusPage } = await import('../src/backend/intake/page');
+    const keys = Object.keys(T.en);
+    for (const l of LANGS) expect(Object.keys(T[l.code]).sort()).toEqual([...keys].sort());
+    expect(LANGS.filter((l) => l.dir === 'rtl').map((l) => l.code)).toEqual(['ar', 'ur']);
+    // Every data-i18n key used on the pages exists.
+    const html = reportPage(SITE, 'gate-4') + statusPage(SITE, 'K7Q2M9', 'fixed') + statusPage(SITE, 'K7Q2M9', null);
+    const used = [...html.matchAll(/data-i18n(?:-ph|-aria)?="([a-z_A-Z]+)"/g)].map((m) => m[1]!);
+    expect(used.length).toBeGreaterThan(30);
+    for (const k of used) expect(keys).toContain(k);
+    expect(html).toContain('<select id="lang"');
   });
 });

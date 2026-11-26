@@ -1,5 +1,5 @@
 import { RECUR_WINDOW_DAYS, assignReport, type AssignEvent } from '../../core/clustering';
-import { LINK_WINDOW_DAYS } from '../../core/linking';
+import { LINK_WINDOW_DAYS, linkReports } from '../../core/linking';
 import { resolveZone } from '../../core/site';
 import type { HazardAnalysis, Report, RiskCluster, Site } from '../../core/types';
 import { adjudicate } from '../ai/adjudicate';
@@ -175,11 +175,23 @@ async function placeInCluster(deps: PipelineDeps, site: Site, report: Report): P
   const adjudicated: Record<string, boolean> = {};
   let out = assignReport({ site, report, clusters, reportsById, now, adjudicated });
   if (out.event.kind === 'needs_adjudication') {
-    // Only ask about the most serious candidates; the rest stay separate (a
-    // missed link is safer than a wrong one, and bounds AI cost).
+    // Ask about the closest matches first (then the most serious); the rest stay separate
+    // (a missed link is safer than a wrong one, and this bounds AI cost). Ranking by danger
+    // alone asked about the wrong risks: oil by the stairs was never compared with the oil
+    // risk because an open hole and a scaffold on the same floor scored higher.
+    const closeness = (c: RiskCluster) =>
+      Math.max(
+        0,
+        ...c.reportIds
+          .map((id) => reportsById.get(id))
+          .filter((r): r is Report => !!r)
+          .map((m) => linkReports(report, m, c.status === 'resolved' && c.closedAt ? { anchor: c.closedAt } : {}).score),
+      );
     const ranked = out.event.clusterIds
       .map((id) => clusters.find((c) => c.id === id)!)
-      .sort((a, b) => b.risk.score - a.risk.score);
+      .map((c) => ({ c, close: closeness(c) }))
+      .sort((a, b) => b.close - a.close || b.c.risk.score - a.c.risk.score)
+      .map((x) => x.c);
     const toAsk = ranked.slice(0, MAX_ADJUDICATIONS);
     for (const cluster of ranked) adjudicated[cluster.id] = false;
     const ai = budgeted(deps, site.id);

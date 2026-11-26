@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { MemoryRepo } from '../src/backend/db/memoryRepo';
 import type { LlmPort } from '../src/backend/ai/llm';
 import { processReport } from '../src/backend/pipeline/processReport';
@@ -12,7 +14,51 @@ import { EVAL_REPORTS, EVAL_SITE, TRUTH, type EvalReport } from './dataset';
  * - "offline": the whole pipeline with the AI switched off, so the multilingual keyword fallback
  *   classifies every report. This is the worst case (AI down or over budget).
  */
-export type EvalMode = 'rules' | 'offline';
+export type EvalMode = 'rules' | 'offline' | 'ai';
+
+/**
+ * "ai": the whole pipeline with the real production model (Forge LLM). Responses were recorded
+ * once through a temporary development-only proxy and are replayed from eval/llm-cassette.json,
+ * so every test run reproduces the same real answers without calling the model.
+ */
+const CASSETTE = new URL('./llm-cassette.json', import.meta.url);
+type Cassette = Record<string, unknown>;
+export function loadCassette(): Cassette {
+  return existsSync(CASSETTE) ? (JSON.parse(readFileSync(CASSETTE, 'utf8')) as Cassette) : {};
+}
+/** Recorded answers the last "ai" run used (lets the recorder drop stale ones). */
+export const usedKeys = new Set<string>();
+const promptKey = (prompt: unknown) => createHash('sha256').update(JSON.stringify(prompt)).digest('hex').slice(0, 32);
+
+function recordedLlm(cassette: Cassette, counter: { adjudications: number; recorded: number; missing: number }): LlmPort {
+  const url = process.env.EVAL_PROXY_URL;
+  const token = process.env.EVAL_TOKEN;
+  return {
+    async chat(prompt) {
+      const tool = (prompt.tool_choice as { function?: { name?: string } } | undefined)?.function?.name;
+      if (tool === 'record_verdict') counter.adjudications++;
+      const key = promptKey({ messages: prompt.messages, tools: prompt.tools, tool_choice: prompt.tool_choice });
+      usedKeys.add(key);
+      if (key in cassette) return cassette[key] as never;
+      if (!url || !token) {
+        counter.missing++;
+        throw new Error('not recorded');
+      }
+      for (let attempt = 0; ; attempt++) {
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, prompt }) });
+        if (res.ok) {
+          const body = await res.json();
+          cassette[key] = body;
+          counter.recorded++;
+          writeFileSync(CASSETTE, JSON.stringify(cassette, null, 1));
+          return body as never;
+        }
+        if (attempt >= 3) throw new Error(`proxy ${res.status}: ${(await res.text()).slice(0, 200)}`);
+        await new Promise((r) => setTimeout(r, 3000 * (attempt + 1)));
+      }
+    },
+  };
+}
 
 export interface EvalResult {
   mode: EvalMode;
@@ -39,6 +85,8 @@ export interface EvalResult {
   zoneFromText: number;
   zoneFromTextTotal: number;
   adjudications: number;
+  /** "ai" mode: model calls with no recorded answer (they fall back to the keyword classifier). */
+  aiCallsMissing: number;
   mergeDetails: string[];
 }
 
@@ -111,8 +159,9 @@ export async function runEval(mode: EvalMode): Promise<EvalResult> {
   const repo = new MemoryRepo();
   const jira = new FakeJira();
   await repo.saveSite({ site: EVAL_SITE, projectKey: 'SAFE', intakeToken: 'e'.repeat(32), serviceDeskId: '1', requestTypeId: '10', isDemo: false });
-  const counter = { adjudications: 0 };
-  const llm = mode === 'rules' ? oracleLlm(new Map(EVAL_REPORTS.map((x) => [x.text, x])), counter) : offlineLlm;
+  const counter = { adjudications: 0, recorded: 0, missing: 0 };
+  const llm =
+    mode === 'rules' ? oracleLlm(new Map(EVAL_REPORTS.map((x) => [x.text, x])), counter) : mode === 'ai' ? recordedLlm(loadCassette(), counter) : offlineLlm;
 
   const ordered = EVAL_REPORTS.map((x, i) => ({ ...x, id: String(1000 + i), createdAt: localIso(x.daysAgo, x.hour) })).sort((a, b) =>
     a.createdAt.localeCompare(b.createdAt),
@@ -196,6 +245,7 @@ export async function runEval(mode: EvalMode): Promise<EvalResult> {
     zoneFromText: fromText.filter((x) => x.rec.report.zoneId === zoneOf(x.rep)).length,
     zoneFromTextTotal: fromText.length,
     adjudications: counter.adjudications,
+    aiCallsMissing: counter.missing,
     mergeDetails,
   };
 }

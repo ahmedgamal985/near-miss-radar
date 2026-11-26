@@ -1,0 +1,3616 @@
+{
+ "b09635b52ecc70b0b8e9988245b505ab": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01JSq54tH19CrC6eVuirhobx",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"floor_opening\",\"objectDetail\":\"Uncovered floor opening by lift shaft\",\"locationMention\":\"Floor 3\",\"severity\":5,\"summary\":\"Uncovered floor opening by lift shaft on Floor 3 presents a fall hazard.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1273,
+   "output_tokens": 208,
+   "total_tokens": 1481
+  }
+ },
+ "1f78caa7349f7b3404e3885bee28e88f": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_014LYDzGYTP7BJvFnxH2TFQb",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"vehicle\",\"object\":\"forklift\",\"objectDetail\":\"Forklift operating at excessive speed\",\"locationMention\":\"Warehouse\",\"severity\":4,\"summary\":\"Forklift speeding down warehouse aisles poses risk of collision, struck-by injury, or load drop.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1274,
+   "output_tokens": 213,
+   "total_tokens": 1487
+  }
+ },
+ "8d695d116b6a9cc13f783aa1950c1eb0": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01SBk5CBdyncyB4uiCpbpCgd",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"slip_trip\",\"object\":\"stairs\",\"objectDetail\":\"Broken stair tread\",\"locationMention\":\"Gate 4, site office\",\"severity\":3,\"summary\":\"Broken stair tread at Gate 4 site office entrance poses trip and fall hazard.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1275,
+   "output_tokens": 211,
+   "total_tokens": 1486
+  }
+ },
+ "bb029dd1e79a901bff859bedc28ac4f1": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01VucJBQiwZUb58qynsoNgh1",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"slip_trip\",\"object\":\"floor_surface\",\"objectDetail\":\"Large pothole in parking lot surface\",\"locationMention\":\"Parking entrance\",\"severity\":2,\"summary\":\"Large pothole at parking entrance poses trip and vehicle damage hazard.\",\"detectedLanguage\":\"English\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1270,
+   "output_tokens": 204,
+   "total_tokens": 1474
+  }
+ },
+ "e1a6dd075d64bd10366507eac4bd0e2b": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01D3m2fvDH2KU6dt8oQ5qeoy",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"suspended_load\",\"objectDetail\":\"Crane load swinging over walkway\",\"locationMention\":\"Crane area, walkway\",\"severity\":5,\"summary\":\"Suspended load swung over walkway during crane lift with no personnel exclusion, creating potential for fatal struck-by incident.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1278,
+   "output_tokens": 220,
+   "total_tokens": 1498
+  }
+ },
+ "14ae8c5f2d1b74344bec06e1c8c0cbb2": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01VzVq9x4HBUsDuxg663Hvho",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"slip_trip\",\"object\":\"floor_surface\",\"objectDetail\":\"Oil spill on floor near stairs\",\"locationMention\":\"Floor 3, stairs\",\"severity\":3,\"summary\":\"Oil on the floor near stairs on Floor 3 creates a slip hazard that could cause a fall down the stairs.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1271,
+   "output_tokens": 217,
+   "total_tokens": 1488
+  }
+ },
+ "1bb99c6f88863567533dbf35c802363b": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01EZGeKYn6CjNCk71dSdYXUe",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"Although both reports are on Floor 3 and both could result in a fall, they describe two distinct physical hazards: the existing report concerns an uncovered floor opening near the lift shaft (a fall hazard), while the new report describes an oil spill on the floor near the stairs (a slip hazard). They are in different locations (lift shaft vs. stairs), involve different objects (floor opening vs. floor surface/oil), and would require completely different remediation actions (covering the opening vs. cleaning up the oil spill). A single fix would not address both.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 933,
+   "output_tokens": 171,
+   "total_tokens": 1104
+  }
+ },
+ "21125304bb3915ad72f48da039976cd6": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01B9Dza5nP7SqbV15UL1QfT1",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"collapse\",\"object\":\"scaffold\",\"objectDetail\":\"Scaffold shaking heavily when someone climbs on it\",\"locationMention\":\"Gate 4\",\"severity\":4,\"summary\":\"Scaffold at Gate 4 shakes heavily when workers climb on it, risking collapse and fall from height.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1291,
+   "output_tokens": 214,
+   "total_tokens": 1505
+  }
+ },
+ "923385eca1dda658af4356d28c5df008": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01MXBhwYDurZJgy6Cnn96c7x",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"electrical\",\"object\":\"cable\",\"objectDetail\":\"Bare cable hanging from electrical panel with sparks observed\",\"locationMention\":\"Warehouse\",\"severity\":5,\"summary\":\"Bare cable hanging from electrical panel in warehouse with sparks observed, creating risk of electrocution or fire.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1274,
+   "output_tokens": 212,
+   "total_tokens": 1486
+  }
+ },
+ "e56db1166b256f03a1ad8a9b0926ea82": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01VB7cWoD5TCy79SfAraBKMj",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"vehicle\",\"object\":\"vehicle\",\"objectDetail\":\"Delivery truck reversing without banksman\",\"locationMention\":\"Gate 4\",\"severity\":4,\"summary\":\"Delivery truck reversed without a banksman at Gate 4, nearly striking a worker.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1277,
+   "output_tokens": 205,
+   "total_tokens": 1482
+  }
+ },
+ "1099f70a4abeb9a7f6fd2e21cd3041fd": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01XKrHSJVf6cyrJfkcSDH4Y1",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"other\",\"object\":\"emergency_exit\",\"objectDetail\":\"Emergency exit blocked by pallets\",\"locationMention\":\"Floor 3\",\"severity\":4,\"summary\":\"Emergency exit on Floor 3 blocked by pallets, preventing safe evacuation in case of fire or emergency.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1270,
+   "output_tokens": 210,
+   "total_tokens": 1480
+  }
+ },
+ "1d4f65e349ac9bede9cbc04f67b4d067": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_012FgxWjQTjzRE9VPcXJNfzM",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"floor_opening\",\"objectDetail\":\"Uncovered floor opening\",\"locationMention\":\"Floor 3\",\"severity\":4,\"summary\":\"Uncovered floor opening on Floor 3 presents a serious fall hazard.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1282,
+   "output_tokens": 203,
+   "total_tokens": 1485
+  }
+ },
+ "a528fc09a4619504c4c6e8f059594769": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_013dQWzroykJ9BnogbPTUiji",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"forklift\",\"objectDetail\":\"Forklift moving at high speed between shelves\",\"locationMention\":\"Warehouse\",\"severity\":4,\"summary\":\"Forklift operating at excessive speed between warehouse shelves, creating risk of collision and serious injury.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1289,
+   "output_tokens": 214,
+   "total_tokens": 1503
+  }
+ },
+ "3eff6f4e99a8b3a52ca515edf7488343": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01CpfVrfapHhPczXSQMnw7sP",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"other\",\"object\":\"lighting\",\"objectDetail\":\"Broken floodlight\",\"locationMention\":\"crane area\",\"severity\":2,\"summary\":\"Broken floodlight in crane area creates poor visibility hazard for workers and equipment operations.\",\"detectedLanguage\":\"English\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1274,
+   "output_tokens": 202,
+   "total_tokens": 1476
+  }
+ },
+ "162d48be1f473a8bed66b1af79d00deb": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01NDmobMPTycb7kch3CAPxdy",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"slip_trip\",\"object\":\"lighting\",\"objectDetail\":\"Inadequate or absent lighting in parking area\",\"locationMention\":\"Parking\",\"severity\":2,\"summary\":\"Parking area is completely dark at night, creating risk of trips, falls, and vehicle incidents.\",\"detectedLanguage\":\"English\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1270,
+   "output_tokens": 209,
+   "total_tokens": 1479
+  }
+ },
+ "48fde33065853cecf4eddf02e31264be": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01V8LezmwhYdtmjL38ReHewn",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"Although both reports are located in the parking area and both mention trip hazards, they describe two distinct physical hazards: the existing report is about a large pothole in the floor surface at the parking entrance, while the new report is about inadequate or absent lighting in the parking area. These are different objects (floor_surface vs. lighting) requiring different fixes — repairing the pothole would not address the lighting deficiency, and vice versa.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 921,
+   "output_tokens": 145,
+   "total_tokens": 1066
+  }
+ },
+ "fb404423c471bb3ffaeba805d03d6b5b": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01ULz1whnFB4ioEL51188Tnh",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"vehicle\",\"object\":\"vehicle\",\"objectDetail\":\"Cars driving at excessive speed\",\"locationMention\":\"Parking\",\"severity\":3,\"summary\":\"Vehicles traveling at excessive speed in parking area creates risk of collision and pedestrian strike.\",\"detectedLanguage\":\"English\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1271,
+   "output_tokens": 201,
+   "total_tokens": 1472
+  }
+ },
+ "aaad240fb7df2e8101aded97e0b9a55d": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01EXZJjg8F32isd1zyU2CecP",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"slip_trip\",\"object\":\"floor_surface\",\"objectDetail\":\"Oil spill on floor\",\"locationMention\":\"Floor 3, stairs\",\"severity\":3,\"summary\":\"Oil spill on floor next to stairs on Floor 3 creates slip hazard.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1280,
+   "output_tokens": 208,
+   "total_tokens": 1488
+  }
+ },
+ "857bd4f45bcbee541d5240380f50f8ad": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01UfmbssU2Q5oDZZzBG4EDuo",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fire_explosion\",\"object\":\"gas_cylinder\",\"objectDetail\":\"Gas cylinders stored adjacent to heater\",\"locationMention\":\"Warehouse\",\"severity\":5,\"summary\":\"Gas cylinders stored next to heater in warehouse creates fire and explosion risk.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1272,
+   "output_tokens": 206,
+   "total_tokens": 1478
+  }
+ },
+ "061a618a151fed8dcbb29daf9e346116": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01CBBWbKPLXtMj2keXEWJiWB",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing report describes an electrical hazard — a bare, sparking cable hanging from an electrical panel — while the new report describes a fire/explosion hazard from gas cylinders stored next to a heater. Although both incidents are located in the same warehouse, they involve completely different physical objects, different hazard categories (electrical vs. fire_explosion), and different locations within the warehouse. A single fix would not address both hazards.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 926,
+   "output_tokens": 141,
+   "total_tokens": 1067
+  }
+ },
+ "74833dde179744dc351c36544b83f2dd": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01Sqqnu1pU5ExcxFy2o74NdW",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":false,\"category\":\"other\",\"object\":\"other\",\"objectDetail\":\"Not a workplace safety hazard\",\"locationMention\":\"Gate 4\",\"severity\":1,\"summary\":\"Worker inquiry about ID badge procedures, not a safety hazard.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1273,
+   "output_tokens": 198,
+   "total_tokens": 1471
+  }
+ },
+ "5f3d5afbc14c291a236e06a0d2720104": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01FgwMbU3uZYvJeeoMbdjiK5",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"scaffold\",\"objectDetail\":\"Scaffold without guardrail on top\",\"locationMention\":\"Floor 3, east side\",\"severity\":5,\"summary\":\"Scaffold on the east side of Floor 3 lacks guardrail on top, creating fall hazard.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1277,
+   "output_tokens": 213,
+   "total_tokens": 1490
+  }
+ },
+ "9b5a32efa4a1036514f1052bbde11a76": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_0162vXKSVC7snt5EtJLDTJHY",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"Although all reports involve fall hazards on Floor 3, the existing group describes an uncovered floor opening (likely near the lift shaft), while the new report describes a scaffold on the east side of Floor 3 lacking a guardrail. These are distinct physical hazards — different objects, different locations, and different fixes required. A single corrective action would not address both.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 987,
+   "output_tokens": 130,
+   "total_tokens": 1117
+  }
+ },
+ "a49c8266d097738d7cca1c7c10c9a58e": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_017gGfq3JdtZjQdVQXsasYSU",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing group describes an oil spill slip hazard on the floor near the stairs on Floor 3, while the new report describes a scaffold missing a guardrail on the east side of Floor 3. These are entirely different physical hazards (slip/trip from oil vs. fall from scaffold without guardrail), involving different objects (floor surface vs. scaffold) and different specific locations. A single fix would not address both.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1001,
+   "output_tokens": 141,
+   "total_tokens": 1142
+  }
+ },
+ "458949fa74d96e2914652cacc9095c71": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01LY8wwrLh3jCKopU3ETZjKR",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"electrical\",\"object\":\"electrical_panel\",\"objectDetail\":\"Exposed wire protruding from electrical panel\",\"locationMention\":\"Warehouse\",\"severity\":4,\"summary\":\"Exposed electrical wire protruding from electrical panel in warehouse poses electrocution risk.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1283,
+   "output_tokens": 207,
+   "total_tokens": 1490
+  }
+ },
+ "46837765c6ae6e3e138e0c3a4aef8780": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01FxDjLBVupkWsm73yB39Pqn",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":true,\"reason\":\"Both reports describe an exposed/bare electrical wire or cable at the same electrical panel in the same warehouse, posing the same electrocution risk. The reports are from consecutive days, the location is identical, and a single fix (securing/repairing the exposed wiring at the electrical panel) would address both. The slight difference in describing the object (cable vs. wire, electrical_panel vs. cable category) reflects different observers describing the same physical hazard.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 927,
+   "output_tokens": 148,
+   "total_tokens": 1075
+  }
+ },
+ "74a0051edc6c740775c3dcfe0cc20c03": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_017hHCxtsE2GtrZERMVAf7km",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing report describes a fire/explosion hazard caused by gas cylinders stored near a heater, while the new report describes an electrical hazard from exposed wiring at an electrical panel. These are two distinct physical hazards involving different objects, different risk categories, and different root causes. Although both occur in the same warehouse, a single fix would not address both issues.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 921,
+   "output_tokens": 128,
+   "total_tokens": 1049
+  }
+ },
+ "6f0f2750fae8ec56a54accbfb0d047fd": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01QFCJCrSHSyyJn9gSXtzhX1",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"forklift\",\"objectDetail\":\"Forklift reversing without audible alarm\",\"locationMention\":\"Loading bay\",\"severity\":4,\"summary\":\"Forklift reversing without alarm at loading bay dock, creating risk of struck-by injury to workers.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1275,
+   "output_tokens": 215,
+   "total_tokens": 1490
+  }
+ },
+ "beb1c43a1145e6721381d63d5646f8d4": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01TXLUbTiJwqv7gxLLDzjqKi",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"suspended_load\",\"objectDetail\":\"Crane load passing over workers\",\"locationMention\":\"Crane area\",\"severity\":5,\"summary\":\"Crane suspended load passed over workers in the crane area, creating risk of fatal strike injury.\",\"detectedLanguage\":\"Hindi\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1292,
+   "output_tokens": 208,
+   "total_tokens": 1500
+  }
+ },
+ "d97053804567c48943b132c5bbd2b72e": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01U7LjbAaBaAU2YDg46eJA2D",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"collapse\",\"object\":\"scaffold\",\"objectDetail\":\"Scaffold collapsing with loose board\",\"locationMention\":\"Gate 4\",\"severity\":5,\"summary\":\"Scaffold is collapsing with a loose board at Gate 4, creating risk of structural failure and worker injury.\",\"detectedLanguage\":\"Urdu\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1299,
+   "output_tokens": 213,
+   "total_tokens": 1512
+  }
+ },
+ "cfa1dd413f6a9e7d1bfbd0db885a9508": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01Br9423Gauay9n4du6UQvdd",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"slip_trip\",\"object\":\"lighting\",\"objectDetail\":\"Dock lighting off at night\",\"locationMention\":\"Loading bay\",\"severity\":3,\"summary\":\"Dock lighting is off at night in the loading bay, creating slip and trip hazards.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1278,
+   "output_tokens": 205,
+   "total_tokens": 1483
+  }
+ },
+ "210d40b218bfbf1c771717632f644ac6": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_018JVRMr7HMWtAVAiUQKTqje",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"collapse\",\"object\":\"trench\",\"objectDetail\":\"Unshored trench with no barrier near crane base\",\"locationMention\":\"Crane area\",\"severity\":5,\"summary\":\"Unshored trench with no barrier next to crane base poses risk of collapse and entrapment.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1278,
+   "output_tokens": 214,
+   "total_tokens": 1492
+  }
+ },
+ "239cafb6da9011defa6eb72ff427075a": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01VuRw6rR8cvxHk31R42sWdv",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing group describes a struck-by hazard from a crane's suspended load passing over or swinging near workers. The new report describes a collapse/entrapment hazard from an unshored, unbarriered trench near the crane base. While both are located in the crane area, they are distinct physical hazards (suspended load vs. trench collapse) that would require separate fixes.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1005,
+   "output_tokens": 135,
+   "total_tokens": 1140
+  }
+ },
+ "6264d9fc7afb0130881ad6fd2bc88cbd": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01CZngpm4RWY3ynB2SRAJhRP",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"vehicle\",\"object\":\"forklift\",\"objectDetail\":\"Forklift operating at excessive speed\",\"locationMention\":\"Warehouse\",\"severity\":4,\"summary\":\"Forklift operating at excessive speed in warehouse, creating risk of collision and serious injury.\",\"detectedLanguage\":\"Urdu\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1285,
+   "output_tokens": 209,
+   "total_tokens": 1494
+  }
+ },
+ "803b498f1482ff61dca403f983e4729a": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_0186RdgqL5V3pcqRW7B1jPzt",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":false,\"category\":\"other\",\"object\":\"other\",\"objectDetail\":\"Test message\",\"locationMention\":\"Crane area\",\"severity\":1,\"summary\":\"Test report with no workplace hazard content.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1265,
+   "output_tokens": 190,
+   "total_tokens": 1455
+  }
+ },
+ "2ef44f3552be8fe11b7878542ae962c9": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01EAg45HrgaQhDLtJ6uNJNrm",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"collapse\",\"object\":\"scaffold\",\"objectDetail\":\"Unstable scaffold with wobbling motion under load\",\"locationMention\":\"Gate 4\",\"severity\":4,\"summary\":\"Scaffold wobbles when two people stand on it at Gate 4, risking structural failure and fall from height.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1274,
+   "output_tokens": 213,
+   "total_tokens": 1487
+  }
+ },
+ "432ce57c806a4154d14a91a9b89f0e16": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01RRxRyD3X3svAXzcbAYnDZv",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"floor_opening\",\"objectDetail\":\"Unprotected dock edge with 1.5 m drop\",\"locationMention\":\"Loading bay\",\"severity\":4,\"summary\":\"Missing barrier at loading bay dock edge creates 1.5 m fall hazard.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1277,
+   "output_tokens": 212,
+   "total_tokens": 1489
+  }
+ },
+ "a492e0d7c01cab9d94acc5a4def860ea": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01TbUwm5vj2aSiRxPpno6FDf",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"Although both reports are located in the same loading bay, they describe distinct physical hazards. The existing report concerns inadequate dock lighting causing slip/trip risks, while the new report describes an unprotected dock edge with a 1.5 m fall hazard due to a missing barrier. These are different hazard types (slip/trip vs. fall), different physical objects (lighting vs. floor edge/barrier), and would require separate fixes. Being in the same general area does not make them the same hazard.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 925,
+   "output_tokens": 159,
+   "total_tokens": 1084
+  }
+ },
+ "3af0fb6f9b245e47b228f94bf8b0a95c": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01BVw212rwpQroXXsk4s2h4X",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"roof_edge\",\"objectDetail\":\"Worker at edge without harness\",\"locationMention\":\"Floor 3\",\"severity\":5,\"summary\":\"Worker observed working at roof edge on Floor 3 without wearing or clipping harness, creating fatal fall risk.\",\"detectedLanguage\":\"Urdu\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1303,
+   "output_tokens": 213,
+   "total_tokens": 1516
+  }
+ },
+ "d06338f2094fe77439019737f30ceb58": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_011nGi9YD2Dw1bgx7ZPL3Da7",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"Although all reports are on Floor 3 and involve fall hazards, the existing group describes a physical floor opening (an uncovered hole, likely near a lift shaft) that presents a passive fall risk. The new report describes a worker at the roof edge without a harness — a different physical hazard (unprotected roof edge work) requiring a different fix (PPE enforcement, edge protection, harness clipping). One fix would not address both; they are distinct hazards at different locations on Floor 3.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 985,
+   "output_tokens": 159,
+   "total_tokens": 1144
+  }
+ },
+ "3c6e119ac5f6f6375f4e8c7279208d48": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01Qh3BtAY3rMx8UsW8CY1Sg9",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"Although both reports involve fall hazards on Floor 3, they describe two distinct physical hazards. The existing report concerns a scaffold on the east side of Floor 3 that is missing a guardrail — a structural/equipment deficiency. The new report concerns a worker at the roof edge on Floor 3 not wearing or clipping a harness — a PPE/behavioral issue at a different location (roof edge, not the scaffold). These are separate hazards requiring separate fixes (installing a guardrail vs. enforcing harness use), so a single remediation would not address both.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 932,
+   "output_tokens": 176,
+   "total_tokens": 1108
+  }
+ },
+ "2aeb7bc6587957d3e59bab7febd36bca": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01KtRpGBFcHXMGMHQ6cT7xEJ",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing reports describe an oil spill on the floor near the stairs on Floor 3, creating a slip/trip hazard. The new report describes a worker at the roof edge on Floor 3 without a harness, creating a fall-from-height hazard. These are entirely different physical hazards — different objects (floor surface vs. roof edge), different risk mechanisms (slip/fall on stairs vs. unprotected work at height), and a single fix would not address both.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 999,
+   "output_tokens": 154,
+   "total_tokens": 1153
+  }
+ },
+ "a618a35517f90d0da1e49216588109a2": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01AuSKtCpC5ermgKfvf8dbQZ",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"vehicle\",\"object\":\"vehicle\",\"objectDetail\":\"Truck reversing without guidance or spotting\",\"locationMention\":\"Gate 4\",\"severity\":4,\"summary\":\"Truck reversed without a spotter or guidance at Gate 4, creating risk of collision or struck-by incident.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1287,
+   "output_tokens": 212,
+   "total_tokens": 1499
+  }
+ },
+ "4e859df6b08a74c808347947406b0638": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_012E5kRXWn4wyWDTyfzFuPi1",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"floor_opening\",\"objectDetail\":\"Open hole in floor\",\"locationMention\":\"Floor 3\",\"severity\":4,\"summary\":\"Open hole in floor on Floor 3 presents a fall hazard that could cause serious injury.\",\"detectedLanguage\":\"Urdu\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1295,
+   "output_tokens": 207,
+   "total_tokens": 1502
+  }
+ },
+ "044e4412341f8e080dced333babe5383": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_0181DxU5DJSfsYWhwm1W4hFb",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"ladder\",\"objectDetail\":\"Untied ladder at site office\",\"locationMention\":\"Gate 4, site office\",\"severity\":4,\"summary\":\"Unsecured ladder at site office Gate 4 poses fall risk to workers climbing it.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1274,
+   "output_tokens": 209,
+   "total_tokens": 1483
+  }
+ },
+ "06e0e4ac0606122cd23db7e22efbe584": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01R2cYg1bp1TiDcshmmVsBpi",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing group describes an unstable/collapsing scaffold at Gate 4, while the new report describes an unsecured ladder at the site office at Gate 4. These are different physical objects (scaffold vs. ladder) presenting different hazards, and a single fix would not address both. They are merely in the same general area.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1065,
+   "output_tokens": 122,
+   "total_tokens": 1187
+  }
+ },
+ "04b22c322121777f0551d749227385e1": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01WQuFzC9mnTUaou2Ah13uDJ",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"Although both reports are located at Gate 4 site office, they describe two distinct physical hazards: the existing report concerns a broken stair tread (a slip/trip hazard on the stairs at the entrance), while the new report describes an unsecured/untied ladder (a fall hazard from climbing an unstable ladder). These are different objects, different hazard types, and a single fix would not address both — repairing the stair tread would not secure the ladder, and vice versa.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 928,
+   "output_tokens": 160,
+   "total_tokens": 1088
+  }
+ },
+ "4e987ffb69b206d1f94a4c35fc50cfe5": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01W8oGbWs9yhZuYCYPxYd24j",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fire_explosion\",\"object\":\"fire_equipment\",\"objectDetail\":\"Fire extinguisher missing from bracket\",\"locationMention\":\"Warehouse\",\"severity\":4,\"summary\":\"Fire extinguisher missing from its bracket in warehouse, leaving no immediate fire suppression capability.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1271,
+   "output_tokens": 208,
+   "total_tokens": 1479
+  }
+ },
+ "8cc894bf7d21dc1b05b148d7a79c1c75": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01Kd6t42d2PY8JtDEtRBw6A3",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"Although both reports are in the same warehouse and share the fire_explosion category, they describe two distinct physical hazards. The existing report concerns gas cylinders stored too close to a heater, creating a fire/explosion ignition risk. The new report concerns a missing fire extinguisher, which is a fire suppression readiness issue. These are different objects, different root causes, and would require separate corrective actions to resolve.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 922,
+   "output_tokens": 140,
+   "total_tokens": 1062
+  }
+ },
+ "68667e6d197de244205983534a3deef7": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01XMwqAjmD4P9sRhZvfsh4Lx",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"suspended_load\",\"objectDetail\":\"Load suspended from crane passing over workers\",\"locationMention\":\"Crane area\",\"severity\":5,\"summary\":\"Suspended load from crane passed over workers in crane area, creating risk of struck-by injury.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1290,
+   "output_tokens": 210,
+   "total_tokens": 1500
+  }
+ },
+ "604f6474ca8f495b4f4109f4a75c5d5b": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_018gG6pv1cuP5hxqff2EE7yf",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fire_explosion\",\"object\":\"emergency_exit\",\"objectDetail\":\"Emergency exit blocked with wood\",\"locationMention\":\"Floor 3\",\"severity\":5,\"summary\":\"Emergency exit on Floor 3 is blocked with wood, preventing evacuation in case of fire or emergency.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1283,
+   "output_tokens": 210,
+   "total_tokens": 1493
+  }
+ },
+ "2a6093330d67a701104bcf3ff777ebf1": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_012iN7RzXWwNn6sEP1enHXyk",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"scaffold\",\"objectDetail\":\"Scaffold without guardrail\",\"locationMention\":\"Floor 3\",\"severity\":4,\"summary\":\"Scaffold on Floor 3 is missing guardrails, creating a fall hazard.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1284,
+   "output_tokens": 204,
+   "total_tokens": 1488
+  }
+ },
+ "a4271802254cba21909bb2cf8b65c0d6": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01584MmbiPug78vmC91YuWLg",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"gas_cylinder\",\"objectDetail\":\"Gas cylinder standing without chain or securing mechanism\",\"locationMention\":\"Loading bay\",\"severity\":4,\"summary\":\"Unsecured gas cylinder standing without chain in loading bay could fall and strike workers or rupture.\",\"detectedLanguage\":\"Urdu\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1291,
+   "output_tokens": 213,
+   "total_tokens": 1504
+  }
+ },
+ "0d85290e2b8ef664fdb14fe5e2a10a0d": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01SdiJHPUzQpdeSbBxqir2sW",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"Although both reports are located in the loading bay and share the same \\\"struck_by\\\" category, they describe entirely different physical hazards. The existing group concerns a forklift reversing without an audible alarm (a moving vehicle hazard), while the new report describes an unsecured gas cylinder that could topple or rupture (an unsecured stored equipment hazard). These are distinct hazards requiring separate corrective actions — one fix would not address both.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 934,
+   "output_tokens": 148,
+   "total_tokens": 1082
+  }
+ },
+ "10e25b0775407e4b4ded33afd4d47833": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01EDiEuf2zPeHkGemXFUjj2z",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"slip_trip\",\"object\":\"stairs\",\"objectDetail\":\"Oil spill on stairs\",\"locationMention\":\"Floor 3\",\"severity\":3,\"summary\":\"Oil spilled near stairs on Floor 3 creates slip hazard with potential for fall injury.\",\"detectedLanguage\":\"Urdu\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1290,
+   "output_tokens": 208,
+   "total_tokens": 1498
+  }
+ },
+ "43d16a44296d99737165b6b84bde451c": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_0131M2FdB67JDrgc2RETP7zL",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing group describes an uncovered floor opening (fall hazard) on Floor 3, while the new report describes an oil spill near stairs on Floor 3 (slip hazard). Although both are on Floor 3, they are distinct physical hazards in different locations requiring different fixes — covering a floor opening versus cleaning up an oil spill. Being on the same floor does not make them the same hazard.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1040,
+   "output_tokens": 139,
+   "total_tokens": 1179
+  }
+ },
+ "9971938f964614746d82e15548fd0941": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_016oHznXSpaXFwGiwmZeAq81",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing group describes a fall hazard caused by missing guardrails on a scaffold on Floor 3. The new report describes a slip hazard caused by an oil spill near stairs on Floor 3. These are distinct physical hazards — different objects (scaffold vs. stairs), different causes (missing guardrails vs. oil spill), and different locations within Floor 3. A single fix would not address both; they require separate interventions.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 986,
+   "output_tokens": 145,
+   "total_tokens": 1131
+  }
+ },
+ "e61eaeda7a55ec5876582f585f9bfa5c": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01AbZPvRUVKi7nYiHz1c6nZf",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"other\",\"objectDetail\":\"Overloaded top shelf leaning\",\"locationMention\":\"Warehouse\",\"severity\":4,\"summary\":\"Top shelf in warehouse is overloaded and leaning, risking collapse and striking workers below.\",\"detectedLanguage\":\"English\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1272,
+   "output_tokens": 208,
+   "total_tokens": 1480
+  }
+ },
+ "541b6f50c6138310097878d150a9d198": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01Ps6eZhf2aoMzQzJ5xExHtP",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing group describes forklifts operating at excessive speed in the warehouse, posing collision and struck-by risks. The new report describes an overloaded, leaning top shelf at risk of collapse. These are entirely different physical hazards — one involves vehicle speed/movement, the other involves structural overloading of shelving. A single fix would not address both.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1060,
+   "output_tokens": 129,
+   "total_tokens": 1189
+  }
+ },
+ "83d3d61e2a31787fa0df779079c3a589": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01Hc2TKeJFWzEWxepa72Kzwr",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"scaffold\",\"objectDetail\":\"Broken plank on scaffold\",\"locationMention\":\"Gate 4\",\"severity\":4,\"summary\":\"Broken scaffold plank at Gate 4 caused worker's foot to slip, creating fall hazard from height.\",\"detectedLanguage\":\"Hindi\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1294,
+   "output_tokens": 209,
+   "total_tokens": 1503
+  }
+ },
+ "a753b170a5c111ef1d729062e6d10cc7": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01Xw7ZNAy4FmmfWpVbN2YA8H",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":false,\"category\":\"other\",\"object\":\"other\",\"objectDetail\":\"WiFi signal issue\",\"locationMention\":\"Gate 4\",\"severity\":1,\"summary\":\"WiFi signal is weak in the caravan at Gate 4.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1282,
+   "output_tokens": 197,
+   "total_tokens": 1479
+  }
+ },
+ "0b126b8f82d2467c46c5f256f22158d6": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01KxnxGsyx45w8VL4x3JUpV4",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"electrical\",\"object\":\"electrical_panel\",\"objectDetail\":\"Exposed wire hanging from electrical panel\",\"locationMention\":\"Warehouse\",\"severity\":4,\"summary\":\"Exposed electrical wire hanging from panel in warehouse poses electrocution risk.\",\"detectedLanguage\":\"Urdu\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1284,
+   "output_tokens": 204,
+   "total_tokens": 1488
+  }
+ },
+ "5b34c0e1141c40fd3ea6d1da1329ecdf": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01A8M4QxpG2KKqreZCgMcK6W",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"slip_trip\",\"object\":\"lighting\",\"objectDetail\":\"Inadequate or missing lighting in parking garage\",\"locationMention\":\"Parking garage\",\"severity\":2,\"summary\":\"Parking garage is completely dark at night, creating slip, trip and collision hazards.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1279,
+   "output_tokens": 208,
+   "total_tokens": 1487
+  }
+ },
+ "10ad34bc1e59c9e6d41cf9ae0ff6bfe3": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01A1vFRDXdmY13vLyRTgNE3f",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"scaffold\",\"objectDetail\":\"Cracked plank on scaffold\",\"locationMention\":\"gate 4\",\"severity\":4,\"summary\":\"Cracked plank on scaffold at gate 4 poses fall risk to workers at height.\",\"detectedLanguage\":\"English\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1272,
+   "output_tokens": 206,
+   "total_tokens": 1478
+  }
+ },
+ "c9e277e26cc3cc25accfa15720bdd2f0": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01JM7jX8BaTu4i582mUmqrop",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"forklift\",\"objectDetail\":\"Forklift operating without horn warning system\",\"locationMention\":\"Loading bay\",\"severity\":4,\"summary\":\"Forklift approached from behind without sounding horn in loading bay, creating struck-by hazard.\",\"detectedLanguage\":\"Hindi\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1291,
+   "output_tokens": 213,
+   "total_tokens": 1504
+  }
+ },
+ "640692ce8c8ca23792a69b9adf0c4437": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01HYtGLGZKnFvM5X2k4xhNVK",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"floor_opening\",\"objectDetail\":\"Large open hole in floor\",\"locationMention\":\"Floor 3\",\"severity\":4,\"summary\":\"Large open hole in floor on Floor 3 presents serious fall hazard.\",\"detectedLanguage\":\"Hindi\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1286,
+   "output_tokens": 202,
+   "total_tokens": 1488
+  }
+ },
+ "144bdc97aaf2bf4b3fede13fab2e0696": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01DaMtsxfwR3NCA8xbL4sXSn",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"power_tool\",\"objectDetail\":\"Grinder with guard removed\",\"locationMention\":\"Loading bay\",\"severity\":4,\"summary\":\"Grinder operated without guard in loading bay, exposing worker to flying debris and contact hazards.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1271,
+   "output_tokens": 209,
+   "total_tokens": 1480
+  }
+ },
+ "f01a4ae5848e2fec38f4e2425dde360b": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01EZD3DLyHKx2LbASu4hAumh",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"Although all reports share the same location (loading bay) and category (struck_by), the existing group describes a forklift operating without audible warnings (horn/reversing alarm), creating a struck-by hazard from a moving vehicle. The new report describes a grinder being operated without a guard, exposing workers to flying debris and contact hazards from a power tool. These are distinct physical hazards — a moving forklift vs. an unguarded power tool — that require entirely different corrective actions. One fix would not address both.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1000,
+   "output_tokens": 166,
+   "total_tokens": 1166
+  }
+ },
+ "2f8b797bc97b144d09f41a20668149e8": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01DsB64eDPN8NXprQ9aeRq71",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"Although both reports are in the same location (loading bay) and share the same category (struck_by), they describe entirely different physical hazards. The existing report concerns an unsecured gas cylinder that could fall or rupture, while the new report concerns a grinder being operated without a guard, exposing workers to flying debris. These are distinct objects, distinct failure modes, and would require separate fixes to address.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 928,
+   "output_tokens": 137,
+   "total_tokens": 1065
+  }
+ },
+ "637f10ab13eebaacb0566bf25e1e130a": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_0158jyt4NLavKgzzm5eGm4ne",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"Although both incidents occur in the loading bay, they describe entirely different physical hazards. The existing group concerns inadequate dock lighting causing slip/trip risks, while the new report describes a grinder being operated without a guard, posing struck-by and contact hazards. These are distinct hazards requiring separate fixes — one involves lighting infrastructure, the other involves power tool safety equipment. A single corrective action could not address both.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 922,
+   "output_tokens": 139,
+   "total_tokens": 1061
+  }
+ },
+ "8d979ece45109261e78abf350445ead5": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_017NFCZGXD93UPp9ZknH1HLt",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fire_explosion\",\"object\":\"gas_cylinder\",\"objectDetail\":\"Gas cylinders stored next to heater\",\"locationMention\":\"Warehouse\",\"severity\":5,\"summary\":\"Gas cylinders stored adjacent to heater in warehouse, creating fire and explosion risk.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1279,
+   "output_tokens": 207,
+   "total_tokens": 1486
+  }
+ },
+ "2a6554c5dae9148ba87f937d95b81e71": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_018L5kZk3REaHp3TRVDSK63X",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"trench\",\"objectDetail\":\"Open trench next to crane base without barrier\",\"locationMention\":\"Crane area\",\"severity\":4,\"summary\":\"Open unguarded trench beside crane base poses fall and entrapment hazard.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1293,
+   "output_tokens": 207,
+   "total_tokens": 1500
+  }
+ },
+ "9f4e75a9df312692a2d520323b38fbe5": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01JqLE4NX2MosczstYEq4ZHP",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"vehicle\",\"object\":\"vehicle\",\"objectDetail\":\"Truck reversing without guide or spotter\",\"locationMention\":\"Gate 4\",\"severity\":4,\"summary\":\"Truck reversed at Gate 4 without a guide or spotter, creating risk of struck-by incident.\",\"detectedLanguage\":\"Urdu\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1296,
+   "output_tokens": 213,
+   "total_tokens": 1509
+  }
+ },
+ "f17049aebf6abfdfca1ac052850cd39b": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01Qnhk5ez2QnS2iPhVot8qEA",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"crane\",\"objectDetail\":\"Crane operating in strong wind conditions\",\"locationMention\":\"Crane area\",\"severity\":5,\"summary\":\"Crane continued lifting operations during strong wind, risking load swing, drop, or structural failure in crane area.\",\"detectedLanguage\":\"English\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1271,
+   "output_tokens": 211,
+   "total_tokens": 1482
+  }
+ },
+ "cebcdacc49214dc8a5a29b6eb158165a": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01TjZTqwnXNhUSyrDUd6avkL",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing group reports describe the specific hazard of a suspended load passing over workers without a personnel exclusion zone — the fix would be enforcing exclusion zones or load path controls to prevent people from being under the suspended load. The new report describes a different hazard: crane operations continuing in strong wind conditions, which risks load swing, drop, or structural failure due to wind. While both involve the crane and its load, the root cause, triggering condition, and required corrective action are distinct. These are separate hazards that would need separate fixes.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1067,
+   "output_tokens": 165,
+   "total_tokens": 1232
+  }
+ },
+ "ad27cd84d15aa23632f6a5cff02e482e": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_013pubRCaXzyYdK8qG4KpaWC",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing group describes an open, unguarded, unshored trench next to the crane base — a fall/collapse hazard specific to the trench. The new report describes the crane itself operating in strong wind conditions, posing a struck-by/load-swing/structural failure hazard. These are two distinct physical hazards (trench vs. crane wind operations) that would require entirely different fixes, even though both occur in the same general \\\"Crane area.\\\"\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 995,
+   "output_tokens": 152,
+   "total_tokens": 1147
+  }
+ },
+ "8a6eb62a8e559df583577ab8a58e5e0f": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_018GdncpHKr6E5vZqWeU5M8a",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"vehicle\",\"object\":\"vehicle\",\"objectDetail\":\"Vehicle moving at high speed in parking area\",\"locationMention\":\"Parking\",\"severity\":4,\"summary\":\"Vehicle traveling at excessive speed in parking zone creates risk of collision and serious injury.\",\"detectedLanguage\":\"Hindi\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1287,
+   "output_tokens": 202,
+   "total_tokens": 1489
+  }
+ },
+ "714ef98447cad96914d5ad87e9297436": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01NFXD5CDo8ML3okZuwvdHdD",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":false,\"category\":\"other\",\"object\":\"other\",\"objectDetail\":\"Not a workplace safety hazard\",\"locationMention\":\"Floor 3\",\"severity\":1,\"summary\":\"Report is a complaint about delayed salary payment, not a workplace hazard.\",\"detectedLanguage\":\"Urdu\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1283,
+   "output_tokens": 202,
+   "total_tokens": 1485
+  }
+ },
+ "0641c8dc542cbc9d06c20e61fcec9bd5": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_012JvTCkHmbyBPCjvuByUoih",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"electrical\",\"object\":\"electrical_panel\",\"objectDetail\":\"Bare wire near electrical panel with sparking\",\"locationMention\":\"Warehouse\",\"severity\":4,\"summary\":\"Bare wire near electrical panel in warehouse is sparking, creating risk of electrocution or fire.\",\"detectedLanguage\":\"Hindi\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1287,
+   "output_tokens": 210,
+   "total_tokens": 1497
+  }
+ },
+ "fa1cb9d7b44f5846c9b61dcc26aef454": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01XWMWSdWNqqa4vuZhj4Tko1",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"suspended_load\",\"objectDetail\":\"Crane load passing over walkway\",\"locationMention\":\"Crane area\",\"severity\":5,\"summary\":\"Crane load passed over a walkway, creating risk of struck-by injury to workers below.\",\"detectedLanguage\":\"Urdu\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1289,
+   "output_tokens": 212,
+   "total_tokens": 1501
+  }
+ },
+ "da9f74cfe242b44e1d4da12a97e70b77": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_011up4VfnU8mShpS1Shs16WY",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"chemical\",\"object\":\"chemical_container\",\"objectDetail\":\"Chemical barrel leaking onto floor\",\"locationMention\":\"Warehouse\",\"severity\":4,\"summary\":\"Chemical barrel leaking on warehouse floor poses risk of chemical exposure, skin burns, or inhalation injury.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1281,
+   "output_tokens": 208,
+   "total_tokens": 1489
+  }
+ },
+ "c6d4b6165dffc440fc40a8fe6a069f08": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01TwY6dumz3JWoj7WZuv2osu",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing group describes a fire/explosion hazard caused by gas cylinders stored next to a heater in the warehouse. The new report describes a chemical exposure hazard from a leaking chemical barrel on the warehouse floor. Although both incidents occur in the same warehouse, they involve different objects (gas cylinders vs. chemical barrel), different hazard categories (fire/explosion vs. chemical), and different physical hazards. A single fix would not address both issues.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 984,
+   "output_tokens": 146,
+   "total_tokens": 1130
+  }
+ },
+ "3a59a9d190b1d444bccde95eba289ba2": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_017Gi2hgm9Ti3jzn8sD6S7fe",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing report describes a missing fire extinguisher (fire/explosion hazard due to absent fire suppression equipment), while the new report describes a leaking chemical barrel (chemical hazard involving exposure, burns, or inhalation risk). Although both incidents occur in the same warehouse, they involve entirely different physical hazards — one is about absent fire-fighting equipment and the other is about a chemical spill. A single fix would not address both; they require separate corrective actions.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 924,
+   "output_tokens": 151,
+   "total_tokens": 1075
+  }
+ },
+ "d11c9e334859c9e4aaf0b2b3fb9541e9": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_018E5uHXFtJyJukuCrxCU793",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"guardrail\",\"objectDetail\":\"Missing guardrail or railing at edge\",\"locationMention\":\"Loading bay\",\"severity\":4,\"summary\":\"Missing guardrail at edge in loading bay creates fall hazard.\",\"detectedLanguage\":\"Urdu\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1286,
+   "output_tokens": 205,
+   "total_tokens": 1491
+  }
+ },
+ "c3dea0c0e4b24ce5acedeab64e7e8ba4": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_0121kRxLjCacpUkhQcqFf6f6",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":true,\"reason\":\"Both reports describe the same physical hazard: an unprotected edge in the Loading Bay that creates a fall risk due to a missing barrier/guardrail. They share the same location (\\\"Loading bay\\\"), the same hazard category (fall), and the same root cause (lack of edge protection at the dock). A single fix — installing a guardrail or barrier at the dock edge — would address both reports.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 923,
+   "output_tokens": 137,
+   "total_tokens": 1060
+  }
+ },
+ "8b325f1eba9335a997662d51c55b1cdb": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_012BePMpo2XT9cAQSaGuYvFX",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"Although both reports are located in the same loading bay, they describe distinct physical hazards. The existing group concerns dock lighting being off at night, creating slip/trip risks. The new report describes a missing guardrail at an edge, creating a fall risk. These are two separate physical deficiencies — one is a lighting fixture issue and the other is a structural railing issue — and fixing one would not address the other.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 916,
+   "output_tokens": 139,
+   "total_tokens": 1055
+  }
+ },
+ "f3c26d33934d7f61bbed0795cc1e2d7f": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01L2V88tEzNZNd9WF2yydW2X",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":false,\"category\":\"other\",\"object\":\"other\",\"objectDetail\":\"Canteen overcrowding\",\"locationMention\":\"Canteen\",\"severity\":1,\"summary\":\"Canteen is too crowded at lunch.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1272,
+   "output_tokens": 195,
+   "total_tokens": 1467
+  }
+ },
+ "3d472b70a97f8451635346005d4e2bd1": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_019kTBAxNC3ZnYhVKqQfGRcD",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"vehicle\",\"object\":\"forklift\",\"objectDetail\":\"Forklift operating at excessive speed\",\"locationMention\":\"Warehouse\",\"severity\":4,\"summary\":\"Forklift was moving at excessive speed in warehouse; worker narrowly avoided collision.\",\"detectedLanguage\":\"Hindi\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1295,
+   "output_tokens": 206,
+   "total_tokens": 1501
+  }
+ },
+ "416845dd8e1afbbc386d407c55f81dda": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_013WEUnd5DC7zLD4Nxm3HzVz",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"slip_trip\",\"object\":\"ladder\",\"objectDetail\":\"Unsecured ladder that could slip\",\"locationMention\":\"Gate 4\",\"severity\":4,\"summary\":\"Unsecured ladder at Gate 4 could slip and cause a fall from height.\",\"detectedLanguage\":\"Urdu\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1298,
+   "output_tokens": 210,
+   "total_tokens": 1508
+  }
+ },
+ "61331e5a1b1dc23aa8a625a1d6a3fe8e": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01VCKQpudmdH4fYLrZjJt3XB",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":false,\"category\":\"other\",\"object\":\"other\",\"objectDetail\":\"Not a workplace hazard\",\"locationMention\":\"Crane area\",\"severity\":1,\"summary\":\"Report is a personal question about leave request, not a workplace safety hazard.\",\"detectedLanguage\":\"Urdu\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1284,
+   "output_tokens": 202,
+   "total_tokens": 1486
+  }
+ },
+ "20dd07a543f7e683b9e18e6ed30b22b7": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_018LJeaVHijoa141tFbXpffB",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"slip_trip\",\"object\":\"stairs\",\"objectDetail\":\"Oil spill near stairs\",\"locationMention\":\"Floor 3\",\"severity\":3,\"summary\":\"Oil spill near stairs on Floor 3 creates slip hazard with potential for fall injury.\",\"detectedLanguage\":\"Hindi\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1282,
+   "output_tokens": 206,
+   "total_tokens": 1488
+  }
+ },
+ "e96c134bb3366575fd21bcdd6ba5eeba": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01WfTfACATS6h97VtBVZsVyi",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":false,\"category\":\"other\",\"object\":\"other\",\"objectDetail\":\"Not a workplace hazard\",\"locationMention\":\"Loading bay\",\"severity\":1,\"summary\":\"Report contains no workplace safety hazard information.\",\"detectedLanguage\":\"Hindi\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1275,
+   "output_tokens": 192,
+   "total_tokens": 1467
+  }
+ },
+ "7db3a65c7962fce4d9d132af355c2ca0": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01UoDvksPGDNNw2tQyiA7zA4",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"vehicle\",\"object\":\"vehicle\",\"objectDetail\":\"Vehicles moving at high speed in parking area\",\"locationMention\":\"Parking\",\"severity\":4,\"summary\":\"Vehicles operating at high speed in parking garage create risk of collision and struck-by incidents.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1281,
+   "output_tokens": 206,
+   "total_tokens": 1487
+  }
+ },
+ "572c7908c5576802e20e6a8719e68159": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01MiGEtmfPgzVE21u52bZ6sq",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"floor_opening\",\"objectDetail\":\"Open hole near lift on Level 3\",\"locationMention\":\"Level 3\",\"severity\":4,\"summary\":\"Open floor hole near lift on Level 3 presents fall hazard.\",\"detectedLanguage\":\"English\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1270,
+   "output_tokens": 204,
+   "total_tokens": 1474
+  }
+ },
+ "30b5e85311664840f9263d59010543dc": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01CrwrXi98xjKTJz8TPVxbpP",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"collapse\",\"object\":\"trench\",\"objectDetail\":\"Trench edge with soil collapse\",\"locationMention\":\"Crane area\",\"severity\":4,\"summary\":\"Soil collapsing from trench edge in crane area poses risk of burial or struck-by hazard.\",\"detectedLanguage\":\"Hindi\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1284,
+   "output_tokens": 210,
+   "total_tokens": 1494
+  }
+ },
+ "08e6e3d0fb5fcf3eed284d110ce5c06a": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01LdAP6R8TKeLgzoYkqVy3JQ",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"caught_in\",\"object\":\"machine\",\"objectDetail\":\"Mixer machine with open cover while running\",\"locationMention\":\"Loading bay\",\"severity\":4,\"summary\":\"Mixer machine operating with open cover in loading bay, creating risk of caught-in injury.\",\"detectedLanguage\":\"Hindi\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1289,
+   "output_tokens": 207,
+   "total_tokens": 1496
+  }
+ },
+ "7f06db165d3decee8c9136202a655458": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01Fyw5BRiChb24xceF14hr66",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing group describes a struck-by hazard caused by a forklift operating without audible warnings (horn/reversing alarm) in the loading bay. The new report describes a caught-in hazard from a mixer machine running with an open cover in the loading bay. While both incidents occur in the same location, they involve entirely different physical hazards — one is about forklift warning systems and the other is about machine guarding. A single fix would not address both.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 998,
+   "output_tokens": 151,
+   "total_tokens": 1149
+  }
+ },
+ "33867ba9d877dac03d17305f0a5ac686": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_018QNqGRukC941TpHisDqYAf",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"These are two distinct physical hazards in the loading bay. The existing report concerns an unsecured gas cylinder at risk of falling or rupturing (struck_by hazard), while the new report describes a mixer machine operating with an open cover, creating a caught-in injury risk. Different objects, different hazard types, and a single fix would not address both. They simply share the same general location.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 926,
+   "output_tokens": 135,
+   "total_tokens": 1061
+  }
+ },
+ "47d0c78e5e028ba7e6b42afc3d7a9757": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01WKTDHzeuCC94QpgUx8Euyn",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"Although both incidents occur in the same loading bay, they involve two distinct pieces of equipment with different hazard types. The existing report concerns a grinder being operated without its guard, posing a struck-by/contact hazard from flying debris. The new report involves a mixer machine running with an open cover, creating a caught-in hazard. These are separate machines, separate failure modes, and separate risk categories — a single fix would not address both hazards.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 924,
+   "output_tokens": 147,
+   "total_tokens": 1071
+  }
+ },
+ "5ee293251600b383e7f7b20727969fe9": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01HVi2AHPw3ycb7rkSubQRqS",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"vehicle\",\"object\":\"vehicle\",\"objectDetail\":\"Truck approaching without warning signal\",\"locationMention\":\"Gate 4\",\"severity\":4,\"summary\":\"Truck approached from behind without warning signal at Gate 4, creating risk of struck-by incident.\",\"detectedLanguage\":\"Hindi\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1285,
+   "output_tokens": 206,
+   "total_tokens": 1491
+  }
+ },
+ "34e1ebe5304cd2e1f1a59cc5c4445ab7": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01RwomDdAHP9UFMzGvZrH2EF",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"scaffold\",\"objectDetail\":\"Scaffold without guardrail or railing\",\"locationMention\":\"Floor 3\",\"severity\":4,\"summary\":\"Scaffold on Floor 3 is missing guardrails, creating a fall hazard.\",\"detectedLanguage\":\"Urdu\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1287,
+   "output_tokens": 209,
+   "total_tokens": 1496
+  }
+ },
+ "d06d47bbd3558222ec8bdbb4af4636b3": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01WVyCf2GKcsFQ8pfqkwtJ3f",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fire_explosion\",\"object\":\"emergency_exit\",\"objectDetail\":\"Unlit exit sign\",\"locationMention\":\"Warehouse\",\"severity\":3,\"summary\":\"Exit sign in the warehouse is not lit, creating evacuation hazard in emergency.\",\"detectedLanguage\":\"English\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1271,
+   "output_tokens": 204,
+   "total_tokens": 1475
+  }
+ },
+ "1e41767c2439910e1e9c890cf84209a9": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01Rci5tLNko6uMyAoaNd2XZJ",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing group describes a fire/explosion hazard caused by gas cylinders stored next to a heater in the warehouse. The new report describes an unlit exit sign in the warehouse, which is an evacuation/egress hazard. Although both are in the same warehouse and share the fire_explosion category, they are physically distinct hazards — one involves improper storage of flammable materials, the other involves a failed emergency lighting/signage fixture. A single fix would not address both issues.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 980,
+   "output_tokens": 155,
+   "total_tokens": 1135
+  }
+ },
+ "453696701377b662f5bd0b94dd6a3389": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_012vwxet9Rc5DWPvedfanyyC",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"scaffold\",\"objectDetail\":\"Broken board on scaffold\",\"locationMention\":\"Gate 4\",\"severity\":4,\"summary\":\"Broken board on scaffold at Gate 4 created fall hazard for worker.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1283,
+   "output_tokens": 201,
+   "total_tokens": 1484
+  }
+ },
+ "40c2ba986cf11cef17e45e8a032ec9f5": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01T4CXFdv4DvUgEeQJj2iD5G",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"slip_trip\",\"object\":\"lighting\",\"objectDetail\":\"Inadequate lighting in parking area at night\",\"locationMention\":\"Parking\",\"severity\":2,\"summary\":\"Insufficient lighting in parking area at night increases risk of trips, falls and vehicle incidents.\",\"detectedLanguage\":\"Urdu\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1287,
+   "output_tokens": 209,
+   "total_tokens": 1496
+  }
+ },
+ "85a875e20596e02391405563c729ac57": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01E3G6kU6qaghkyM9Eimg8NF",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"slip_trip\",\"object\":\"stairs\",\"objectDetail\":\"Slippery spill on stairs\",\"locationMention\":\"Floor 3\",\"severity\":2,\"summary\":\"Worker nearly slipped on a slippery spill by the stairs on Floor 3.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1276,
+   "output_tokens": 208,
+   "total_tokens": 1484
+  }
+ },
+ "f9232110ebf3d44e77c5b6bcc7251dbb": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_016w7QjtPJkcK4ytfwoaDJ8D",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"suspended_load\",\"objectDetail\":\"Heavy load swaying, unsafe to work above\",\"locationMention\":\"Gate 4\",\"severity\":4,\"summary\":\"Suspended load swaying at Gate 4, creating risk of struck-by injury if load falls.\",\"detectedLanguage\":\"Bengali\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1292,
+   "output_tokens": 213,
+   "total_tokens": 1505
+  }
+ },
+ "b7c477ee2235b7639fe10be7ab219729": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_018Rcmbp4poZWV1sZmYDCAu4",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing group describes hazards related to a defective/unstable scaffold at Gate 4 (broken planks, structural instability, fall/collapse risks). The new report describes a suspended load swaying at Gate 4, which is a struck-by hazard from an overhead load. These are physically distinct hazards — different objects (scaffold vs. suspended load) and different risk mechanisms (fall/collapse vs. struck-by from swaying load). A single fix would not address both.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1181,
+   "output_tokens": 155,
+   "total_tokens": 1336
+  }
+ },
+ "49e41ae0b60becf076582763b4de0c96": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01KQSeLo6Rfmch28N4npJF5y",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"Although both the existing reports and the new report are located at Gate 4 and involve struck-by risks, the hazards are physically distinct. The existing group describes vehicle movement hazards — specifically trucks reversing or approaching without spotters/warning signals. The new report describes a completely different hazard: a suspended load swaying overhead, which poses a falling/swinging load risk. These are separate physical hazards requiring different corrective actions, and a single fix would not address both.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1120,
+   "output_tokens": 152,
+   "total_tokens": 1272
+  }
+ },
+ "6a21586c5449a9494513b69506392888": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01GNNY1G2u3H2qWbbvpgNjsJ",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"suspended_load\",\"objectDetail\":\"Sling load suspended over walkway without exclusion zone\",\"locationMention\":\"Crane area\",\"severity\":5,\"summary\":\"Suspended sling load positioned over worker path in crane area with no exclusion zone established.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1277,
+   "output_tokens": 214,
+   "total_tokens": 1491
+  }
+ },
+ "3d9a82949dcebde624e23925aadec27a": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_018pXdxmaa1BMAjcEphfRUuJ",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"ladder\",\"objectDetail\":\"Unsecured ladder slipping\",\"locationMention\":\"Gate 4\",\"severity\":4,\"summary\":\"Unsecured ladder at Gate 4 is slipping and poses a fall hazard.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1280,
+   "output_tokens": 206,
+   "total_tokens": 1486
+  }
+ },
+ "eb4dcedc13a0ea495cf609a4d1909cc7": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01T3vq5NqkUubys3du6sge8r",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fire_explosion\",\"object\":\"gas_cylinder\",\"objectDetail\":\"Gas cylinder stored near heater\",\"locationMention\":\"Warehouse\",\"severity\":5,\"summary\":\"Gas cylinder placed near heater in warehouse, creating fire and explosion risk.\",\"detectedLanguage\":\"Urdu\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1291,
+   "output_tokens": 205,
+   "total_tokens": 1496
+  }
+ },
+ "afc97108344b75b491b0badd683ef23d": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01K8MpNQaSDWXG8sqJPMEA7J",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":false,\"category\":\"other\",\"object\":\"other\",\"objectDetail\":\"Not a workplace hazard report\",\"locationMention\":\"Warehouse\",\"severity\":1,\"summary\":\"This is a thank you message, not a hazard report.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1270,
+   "output_tokens": 197,
+   "total_tokens": 1467
+  }
+ },
+ "0e43adfc9a7def46c1c033db486262f4": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01Q35QahA4moboqsLv8Xq7gN",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"electrical\",\"object\":\"cable\",\"objectDetail\":\"Exposed warehouse panel cable\",\"locationMention\":\"warehouse\",\"severity\":4,\"summary\":\"Exposed electrical cable in warehouse panel poses electrocution risk.\",\"detectedLanguage\":\"English\",\"confidence\":0.9}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1270,
+   "output_tokens": 195,
+   "total_tokens": 1465
+  }
+ },
+ "5493e842bfa968cbdeccf20aafc6f952": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01QJvrEPmxmdfLN5sNKvaADH",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"forklift\",\"objectDetail\":\"Forklift reversing without audible warning signal\",\"locationMention\":\"Loading bay\",\"severity\":4,\"summary\":\"Forklift reversed in loading bay without sounding its warning alarm, creating risk of struck-by injury.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1284,
+   "output_tokens": 216,
+   "total_tokens": 1500
+  }
+ },
+ "f848415498a7514b80e460659d320d22": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01VHZd52tXuWpDyzyuma4Kuf",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"electrical\",\"object\":\"power_tool\",\"objectDetail\":\"Drill with damaged/cut power lead\",\"locationMention\":\"Floor 3\",\"severity\":4,\"summary\":\"Drill with cut power lead being used on Floor 3, creating electrocution risk.\",\"detectedLanguage\":\"English\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1272,
+   "output_tokens": 208,
+   "total_tokens": 1480
+  }
+ },
+ "a4ec966e57f5ff840b85463bf2672bee": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_014MdKGghSJQXFd8qbPxsVJc",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing group describes a blocked emergency exit on Floor 3 (a fire/evacuation hazard), while the new report describes a drill with a damaged power lead on Floor 3 (an electrical/electrocution hazard). These are entirely different physical hazards — different objects, different risk types — that happen to share the same floor. A single fix would not address both.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 991,
+   "output_tokens": 132,
+   "total_tokens": 1123
+  }
+ },
+ "80877d81ea82cf7b4b64137329ff2ff1": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01QMGoZUUL96MhunfanjRtKc",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":false,\"category\":\"other\",\"object\":\"other\",\"objectDetail\":\"Not a workplace hazard\",\"locationMention\":\"Warehouse\",\"severity\":1,\"summary\":\"Report is about food temperature, not a workplace safety hazard.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1276,
+   "output_tokens": 196,
+   "total_tokens": 1472
+  }
+ },
+ "120c15591d4c1b314e78f6e2d5ebe130": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01FvmT3gqZ3kt3ccrNPTDFdy",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"other\",\"object\":\"emergency_exit\",\"objectDetail\":\"Emergency exit blocked by stored materials\",\"locationMention\":\"Floor 3\",\"severity\":4,\"summary\":\"Materials stored in front of emergency exit on Floor 3, blocking evacuation route.\",\"detectedLanguage\":\"Hindi\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1285,
+   "output_tokens": 204,
+   "total_tokens": 1489
+  }
+ },
+ "f02ef2daa69ac26234e06591061d0ed3": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_013cDag5VMYrp1bvC6wvCYqR",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"slip_trip\",\"object\":\"stairs\",\"objectDetail\":\"Oil spill on stairs\",\"locationMention\":\"Floor 3\",\"severity\":3,\"summary\":\"Oil spill on stairs at Floor 3 creates slip hazard with potential for fall injury.\",\"detectedLanguage\":\"English\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1271,
+   "output_tokens": 206,
+   "total_tokens": 1477
+  }
+ },
+ "62d973290048ffd3a39817c46583ec5a": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01V9mqmuaDVERVwjwdtrfTXk",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"guardrail\",\"objectDetail\":\"Missing guardrail at loading bay edge\",\"locationMention\":\"Loading bay\",\"severity\":4,\"summary\":\"Missing guardrail at loading bay platform edge creates fall hazard.\",\"detectedLanguage\":\"Arabic\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1281,
+   "output_tokens": 202,
+   "total_tokens": 1483
+  }
+ },
+ "8eac1994734b228633880ee3f2d1dfed": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01Dc1RFV6XaDGFrCsvjSYZqA",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"forklift\",\"objectDetail\":\"Forklift operating in warehouse\",\"locationMention\":\"Warehouse corner\",\"severity\":4,\"summary\":\"Forklift nearly struck worker at warehouse corner, creating risk of serious injury.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1272,
+   "output_tokens": 207,
+   "total_tokens": 1479
+  }
+ },
+ "e370b672c8875872964c270fe76a15f9": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_015TptNN2TawyjDe9KmeCMYb",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":false,\"category\":\"other\",\"object\":\"other\",\"objectDetail\":\"Request for additional seating\",\"locationMention\":\"rest area\",\"severity\":1,\"summary\":\"Worker requested more chairs in the rest area; not a workplace safety hazard.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1273,
+   "output_tokens": 199,
+   "total_tokens": 1472
+  }
+ },
+ "5b6321eafbe2ba15034c1655f5e7fdd9": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_011YX2tn281BU9c4vigfUHQX",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"vehicle\",\"object\":\"vehicle\",\"objectDetail\":\"Trucks reversing blind into walkway\",\"locationMention\":\"gate 4\",\"severity\":4,\"summary\":\"Trucks reversing blind into walkway at gate 4 create risk of worker struck by vehicle.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1273,
+   "output_tokens": 208,
+   "total_tokens": 1481
+  }
+ },
+ "37abf93996594adc34cca9e2effa12ed": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01HshM1CiqoAMaeMU6gXGTN8",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"electrical\",\"object\":\"electrical_panel\",\"objectDetail\":\"Exposed wires on electrical panel\",\"locationMention\":\"Warehouse\",\"severity\":4,\"summary\":\"Exposed wires on electrical panel in warehouse could cause electrocution.\",\"detectedLanguage\":\"Bengali\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1287,
+   "output_tokens": 202,
+   "total_tokens": 1489
+  }
+ },
+ "b8c10be2eb4783279d0022c580a862cd": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01WMMYpbY6RDfeLgtUwceikq",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"floor_opening\",\"objectDetail\":\"Uncovered floor opening with removed cover\",\"locationMention\":\"Floor 3\",\"severity\":4,\"summary\":\"Uncovered floor opening on Floor 3 presents a serious fall hazard after cover was removed.\",\"detectedLanguage\":\"English\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1272,
+   "output_tokens": 210,
+   "total_tokens": 1482
+  }
+ },
+ "f93b42b9830530f00fcf855c6bba63a6": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01XE2iLcxvT36mAsrTMc4L6N",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"vehicle\",\"object\":\"vehicle\",\"objectDetail\":\"Car in parking area\",\"locationMention\":\"Parking, gate\",\"severity\":4,\"summary\":\"Car nearly struck two workers walking to the gate in the parking zone.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1273,
+   "output_tokens": 198,
+   "total_tokens": 1471
+  }
+ },
+ "3f4a1ba44777be264e170bab81b93ab0": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01PmsxXduXWS2LBs4gepjTXw",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"collapse\",\"object\":\"scaffold\",\"objectDetail\":\"Scaffolding structure shaking\",\"locationMention\":\"Gate 4\",\"severity\":4,\"summary\":\"Scaffolding shaking at Gate 4 indicates potential structural instability risking collapse and worker injury.\",\"detectedLanguage\":\"English\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1272,
+   "output_tokens": 209,
+   "total_tokens": 1481
+  }
+ },
+ "24916cc4e26bb0e678f1c8c3e59aaf37": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01LnXrQ2i8AoRmTwG43An7XD",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":false,\"category\":\"other\",\"object\":\"other\",\"objectDetail\":\"Not a workplace hazard report\",\"locationMention\":\"Floor 3\",\"severity\":1,\"summary\":\"Positive feedback about new safety signs; not a hazard report.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1271,
+   "output_tokens": 199,
+   "total_tokens": 1470
+  }
+ },
+ "5c9c7d1ca8d1110540c168ff5e4658ca": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_011g5DnEe9mcyP7YFphFcEyU",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"electrical\",\"object\":\"cable\",\"objectDetail\":\"Unfixed cable at electrical panel\",\"locationMention\":\"Warehouse\",\"severity\":4,\"summary\":\"Unfixed cable at electrical panel in warehouse poses electrocution and fire risk.\",\"detectedLanguage\":\"English\",\"confidence\":0.75}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1270,
+   "output_tokens": 202,
+   "total_tokens": 1472
+  }
+ },
+ "ccf6916df53729c6cb3405d809e694d5": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01ASih5W2gfrjVTZdgKC4XSa",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"suspended_load\",\"objectDetail\":\"Suspended load positioned over walkway\",\"locationMention\":\"Crane area, walkway\",\"severity\":5,\"summary\":\"Suspended load positioned over walkway in crane area poses risk of struck-by incident.\",\"detectedLanguage\":\"English\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1271,
+   "output_tokens": 211,
+   "total_tokens": 1482
+  }
+ },
+ "352e0fb915c620cdcbe68cd272b51664": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01KWnPVjq7JeEmRTmRUhgEhD",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"vehicle\",\"object\":\"vehicle\",\"objectDetail\":\"Truck reversing without guide\",\"locationMention\":\"Gate 4\",\"severity\":4,\"summary\":\"Truck reversing without a guide at Gate 4, creating risk of struck-by or run-over incident.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1275,
+   "output_tokens": 209,
+   "total_tokens": 1484
+  }
+ },
+ "06a07e9cebf8ad345ef217e6ce5488ef": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01DUAh4vEtTXkeJ8mFEWdnx6",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"struck_by\",\"object\":\"suspended_load\",\"objectDetail\":\"Crane-lifted loads suspended over pedestrian walkway\",\"locationMention\":\"crane area, canteen walkway\",\"severity\":5,\"summary\":\"Suspended crane loads lifted over workers walking to canteen, creating risk of struck-by fatality.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1272,
+   "output_tokens": 219,
+   "total_tokens": 1491
+  }
+ },
+ "12ecb7a369c41ce87246a73d5052e9f5": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01AGTGS7jNunxawQqZRsQBP8",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"fall\",\"object\":\"guardrail\",\"objectDetail\":\"Missing barrier at dock edge\",\"locationMention\":\"Loading bay\",\"severity\":4,\"summary\":\"Dock edge in loading bay lacks protective barrier, creating fall hazard.\",\"detectedLanguage\":\"English\",\"confidence\":0.95}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1270,
+   "output_tokens": 200,
+   "total_tokens": 1470
+  }
+ },
+ "bd59a1778adec6e08a984dbd9beb1f71": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_0144mDyE4LRzrRv1u5maYDFF",
+       "type": "function",
+       "function": {
+        "name": "record_hazard_analysis",
+        "arguments": "{\"isHazard\":true,\"category\":\"slip_trip\",\"object\":\"lighting\",\"objectDetail\":\"Inadequate or missing lighting in parking area\",\"locationMention\":\"Parking\",\"severity\":2,\"summary\":\"No lighting in parking area at night creates risk of trips, falls and vehicle incidents.\",\"detectedLanguage\":\"Bengali\",\"confidence\":0.85}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1287,
+   "output_tokens": 206,
+   "total_tokens": 1493
+  }
+ },
+ "564c107d31c37dcdc9367217597f3cd9": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01ENECewLxGsP5BGVg5z1FSb",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":true,\"reason\":\"All three reports describe an oil spill near the stairs on Floor 3 creating a slip/fall hazard. The location (Floor 3, stairs area), hazard type (oil spill causing slip risk), and category (slip_trip) are consistent across all reports. The minor difference in the new report's object label (\\\"stairs\\\" vs. \\\"floor_surface\\\") is likely just a classification variation — the narrative text still describes oil spilled near the stairs, the same physical hazard. A single cleanup/fix would address all three reports.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 994,
+   "output_tokens": 166,
+   "total_tokens": 1160
+  }
+ },
+ "51f09377540c93bfa4fdaee0e8887cf8": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01CCCCmrkh7WSW59nP1k8C6k",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"Although both reports are in the same warehouse and share the fire_explosion category, they describe two distinct physical hazards: the existing group concerns a missing fire extinguisher (absent fire suppression equipment), while the new report concerns an unlit exit sign (failed evacuation signage). These are separate pieces of safety equipment with different failure modes, and fixing one would not address the other.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 920,
+   "output_tokens": 131,
+   "total_tokens": 1051
+  }
+ },
+ "f15f1e3f955903110aa60a76f4083d5a": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01JMY7DENe9m2P9hb62EpN9S",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing group describes an electrical hazard — exposed/bare wires and cables protruding from an electrical panel with sparks, posing electrocution and fire risk. The new report describes a missing fire extinguisher from its bracket, which is a fire suppression equipment hazard. Although both are in the same warehouse, they are distinct physical hazards in different categories (electrical vs. fire_explosion/fire equipment), and a single fix would not address both.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 990,
+   "output_tokens": 149,
+   "total_tokens": 1139
+  }
+ },
+ "fd45cfeb74b7db445e9773ca77194790": {
+  "choices": [
+   {
+    "finish_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "content": [],
+     "tool_calls": [
+      {
+       "id": "toolu_bdrk_01Tw9dbZNRxkZrjUGjCikKCr",
+       "type": "function",
+       "function": {
+        "name": "record_verdict",
+        "arguments": "{\"sameHazard\":false,\"reason\":\"The existing group describes exposed/bare electrical wires near/hanging from an electrical panel in the warehouse, posing electrocution and fire risks. The new report describes an unlit exit sign in the warehouse, which is a separate evacuation hazard. These are distinct physical hazards — different objects, different risks — and a single fix would not address both.\"}"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "input_tokens": 1108,
+   "output_tokens": 126,
+   "total_tokens": 1234
+  }
+ }
+}

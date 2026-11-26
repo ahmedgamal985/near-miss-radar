@@ -117,6 +117,9 @@ describe('adjudicate', () => {
   it('follows the verdict', async () => {
     expect(await adjudicate(fakeLlm(toolResponse('record_verdict', { sameHazard: true, reason: 'same scaffold' })), r, [report()])).toBe(true);
     expect(await adjudicate(fakeLlm(toolResponse('record_verdict', { sameHazard: false, reason: 'different' })), r, [report()])).toBe(false);
+    // Real model answers often explain in more than 200 characters: the verdict must still count.
+    const long = 'All three reports describe an oil spill near the stairs on Floor 3. '.repeat(6);
+    expect(await adjudicate(fakeLlm(toolResponse('record_verdict', { sameHazard: true, reason: long })), r, [report()])).toBe(true);
   });
   it('keeps reports separate when the model fails or misbehaves', async () => {
     expect(await adjudicate(fakeLlm(new Error('down')), r, [report()])).toBe(false);
