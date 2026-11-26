@@ -1,0 +1,26 @@
+{
+  "name": "near-miss-radar",
+  "version": "1.0.0",
+  "description": "Near-Miss Radar: links scattered safety near-miss reports into risk stories before accidents happen (Atlassian Forge app).",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@forge/api": "^8.5.0",
+    "@forge/events": "^3.0.10",
+    "@forge/kvs": "^2.1.2",
+    "@forge/llm": "^1.0.10",
+    "@forge/resolver": "^2.0.2",
+    "@forge/sql": "^4.0.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  },
+  "private": true
+}

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.env
+*.log
+static/*/build/
+test-assets/
+
+# video production media (large, regenerable)
+video/raw/
+video/work/
+video/out/
+video/audio/
+video/story/
+video/assets/
+video/gfx/
