@@ -12,6 +12,7 @@ Built for **Codegeist 2026: Apps for Specialized Industries**.
 
 - **Measured, not claimed.** A labelled set of 100 reports in five languages, full of hard cases, runs through the production pipeline on every test run, including **the real production model's recorded answers: 100% linking precision, 0 mixed-up risks, 95.7% recall, every non-hazard filtered out**. It also reports the rules alone (100% / 100%) and the worst case with no AI (92% precision). Results and method: [eval/RESULTS.md](eval/RESULTS.md).
 - **The worker's language.** The QR report and status pages speak English, Arabic, Urdu, Hindi, Bengali, Nepali and Tagalog (picked from the phone, right-to-left where needed), and reports can be written in any language.
+- **Works without signal.** A report made where there's no signal is kept on the phone and sent when the signal returns, never twice. The worker pages pass an automated WCAG 2.2 AA check (axe-core) in light and dark mode.
 - **Grounded in safety practice.** Each feature maps to OSHA's Recommended Practices and ISO 45001 (anonymous near-miss reporting, removing language barriers, grouping incidents into trends, verified corrective action): [docs/STANDARDS.md](docs/STANDARDS.md).
 - **A two-minute tour for first-time users** on the demo site, ticking itself off as you try each step.
 - **Context from Teamwork Graph.** Each risk story shows related work in the safety space and in the spaces of linked teams, a **"Fixed here before"** warning when the hazard came back after a fix, the procedure to follow with its owner, and the people to involve. The fix task can be assigned in one click to whoever fixed it last time.
@@ -84,7 +85,7 @@ Prefer your own space? Choose it under *Use a service space you already have*. I
 ```bash
 npm install
 npm run typecheck
-npm test                       # 204 tests: engine, pipeline, intake security, permissions, concurrency, evaluation
+npm test                       # 205 tests: engine, pipeline, intake security, permissions, concurrency, evaluation
 EVAL_WRITE=1 npx vitest run eval   # re-run the 100-report evaluation and rewrite eval/RESULTS.md
 cd static/radar && npm install && npm run build
 forge deploy -e development

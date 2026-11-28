@@ -69,6 +69,11 @@ const en = {
   stillText: "If the hazard is back or wasn't really fixed, tell the safety team with one tap. It's sent without your name.",
   stillBtn: "Yes, it's still there",
   stillThanks: 'The safety team will look at it again. Your new code:',
+  savedTitle: "Saved on your phone",
+  savedText: "No signal right now. Your report is saved on this phone and will be sent by itself when the signal comes back. Keep this page open, or open it again later.",
+  savedWaiting: "Waiting for signal...",
+  retryNow: "Try sending now",
+  sentLater: "Your saved report was sent. Your code:",
 };
 export type I18nKey = keyof typeof en;
 
@@ -129,6 +134,11 @@ export const T: Record<Lang, Record<I18nKey, string>> = {
     stillText: 'إذا عاد الخطر أو لم يُصلح فعلًا، أخبر فريق السلامة بلمسة واحدة. يُرسل بدون اسمك.',
     stillBtn: 'نعم، ما زال موجودًا',
     stillThanks: 'سيراجعه فريق السلامة مرة أخرى. رمزك الجديد:',
+    savedTitle: "تم الحفظ على هاتفك",
+    savedText: "لا توجد شبكة الآن. بلاغك محفوظ على هذا الهاتف وسيُرسل تلقائيًا عند عودة الشبكة. اترك هذه الصفحة مفتوحة أو افتحها مرة أخرى لاحقًا.",
+    savedWaiting: "في انتظار الشبكة...",
+    retryNow: "حاول الإرسال الآن",
+    sentLater: "تم إرسال بلاغك المحفوظ. رمزك:",
   },
   ur: {
     language: 'زبان',
@@ -185,6 +195,11 @@ export const T: Record<Lang, Record<I18nKey, string>> = {
     stillText: 'اگر خطرہ واپس آ گیا ہے یا ٹھیک نہیں ہوا تو ایک ٹچ سے سیفٹی ٹیم کو بتائیں۔ یہ آپ کے نام کے بغیر بھیجا جاتا ہے۔',
     stillBtn: 'ہاں، یہ ابھی بھی ہے',
     stillThanks: 'سیفٹی ٹیم اسے دوبارہ دیکھے گی۔ آپ کا نیا کوڈ:',
+    savedTitle: "آپ کے فون پر محفوظ ہو گیا",
+    savedText: "ابھی سگنل نہیں ہے۔ آپ کی اطلاع اس فون پر محفوظ ہے اور سگنل آتے ہی خود بخود بھیج دی جائے گی۔ یہ صفحہ کھلا رکھیں، یا بعد میں دوبارہ کھولیں۔",
+    savedWaiting: "سگنل کا انتظار ہے...",
+    retryNow: "ابھی بھیجنے کی کوشش کریں",
+    sentLater: "آپ کی محفوظ اطلاع بھیج دی گئی۔ آپ کا کوڈ:",
   },
   hi: {
     language: 'भाषा',
@@ -241,6 +256,11 @@ export const T: Record<Lang, Record<I18nKey, string>> = {
     stillText: 'अगर खतरा वापस आ गया है या सच में ठीक नहीं हुआ, तो एक टैप में सेफ़्टी टीम को बताएँ। यह बिना आपके नाम के भेजा जाता है।',
     stillBtn: 'हाँ, यह अब भी है',
     stillThanks: 'सेफ़्टी टीम इसे फिर से देखेगी। आपका नया कोड:',
+    savedTitle: "आपके फ़ोन में सेव हो गया",
+    savedText: "अभी सिग्नल नहीं है। आपकी सूचना इस फ़ोन में सेव है और सिग्नल आते ही अपने-आप भेज दी जाएगी। यह पेज खुला रखें, या बाद में फिर से खोलें।",
+    savedWaiting: "सिग्नल का इंतज़ार...",
+    retryNow: "अभी भेजकर देखें",
+    sentLater: "आपकी सेव की हुई सूचना भेज दी गई। आपका कोड:",
   },
   bn: {
     language: 'ভাষা',
@@ -297,6 +317,11 @@ export const T: Record<Lang, Record<I18nKey, string>> = {
     stillText: 'বিপদ ফিরে এলে বা আসলে ঠিক না হলে, এক ট্যাপে সেফটি টিমকে জানান। এটি আপনার নাম ছাড়া পাঠানো হয়।',
     stillBtn: 'হ্যাঁ, এখনো আছে',
     stillThanks: 'সেফটি টিম আবার দেখবে। আপনার নতুন কোড:',
+    savedTitle: "আপনার ফোনে সেভ হয়েছে",
+    savedText: "এখন নেটওয়ার্ক নেই। আপনার খবর এই ফোনে সেভ আছে, নেটওয়ার্ক ফিরলে নিজে থেকেই পাঠানো হবে। এই পেজটি খোলা রাখুন, বা পরে আবার খুলুন।",
+    savedWaiting: "নেটওয়ার্কের অপেক্ষায়...",
+    retryNow: "এখন পাঠানোর চেষ্টা করুন",
+    sentLater: "আপনার সেভ করা খবর পাঠানো হয়েছে। আপনার কোড:",
   },
   ne: {
     language: "भाषा",
@@ -353,6 +378,11 @@ export const T: Record<Lang, Record<I18nKey, string>> = {
     stillText: "खतरा फर्केर आएको छ वा साँच्चै ठीक भएको छैन भने, एक ट्यापमा सुरक्षा टोलीलाई भन्नुहोस्। यो तपाईंको नाम बिना पठाइन्छ।",
     stillBtn: "हो, यो अझै छ",
     stillThanks: "सुरक्षा टोलीले फेरि हेर्नेछ। तपाईंको नयाँ कोड:",
+    savedTitle: "तपाईंको फोनमा सुरक्षित भयो",
+    savedText: "अहिले सिग्नल छैन। तपाईंको जानकारी यो फोनमा सुरक्षित छ र सिग्नल फर्केपछि आफैं पठाइनेछ। यो पेज खुला राख्नुहोस्, वा पछि फेरि खोल्नुहोस्।",
+    savedWaiting: "सिग्नल पर्खँदै...",
+    retryNow: "अहिले पठाउने प्रयास गर्नुहोस्",
+    sentLater: "तपाईंको सुरक्षित जानकारी पठाइयो। तपाईंको कोड:",
   },
   tl: {
     language: "Wika",
@@ -409,6 +439,11 @@ export const T: Record<Lang, Record<I18nKey, string>> = {
     stillText: "Kung bumalik ang panganib o hindi talaga naayos, sabihin sa safety team sa isang pindot. Ipinapadala ito nang walang pangalan mo.",
     stillBtn: "Oo, nandiyan pa",
     stillThanks: "Titingnan ulit ito ng safety team. Ang bago mong code:",
+    savedTitle: "Naka-save sa phone mo",
+    savedText: "Walang signal ngayon. Naka-save ang ulat mo sa phone na ito at kusang ipapadala pagbalik ng signal. Iwanang bukas ang page na ito, o buksan ulit mamaya.",
+    savedWaiting: "Naghihintay ng signal...",
+    retryNow: "Subukang ipadala ngayon",
+    sentLater: "Naipadala na ang naka-save mong ulat. Ang code mo:",
   },
 };
 

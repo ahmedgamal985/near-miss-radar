@@ -369,6 +369,21 @@ describe('report page script', () => {
     expect(html).toContain('class="vh"');
   });
 
+  it('keeps a report on the phone when there is no signal and sends it later, once', async () => {
+    const { reportPage } = await import('../src/backend/intake/page');
+    const html = reportPage(SITE, 'gate-4');
+    const js = scriptsOf(html).join(' ');
+    // The outbox lives in localStorage and is sent when the signal comes back or the page reopens.
+    expect(js).toContain("OB='nmr-outbox'");
+    expect(js).toContain("addEventListener('online',flush)");
+    // Only a network failure or a server outage is kept; a refused report is shown, not retried forever.
+    expect(js).toContain("if(x.r.status==429||x.r.status>=500)return{kind:'retry'");
+    // Each queued item keeps its submission id, which the server uses to drop repeats.
+    expect(js).toContain('s:SUB');
+    expect(html).toContain('id="saved-view"');
+    expect(html).toContain('data-i18n="savedText"');
+  });
+
   it('renders a "Still there?" script on fixed reports only, and it parses', async () => {
     const { statusPage } = await import('../src/backend/intake/page');
     const fixed = statusPage(SITE, 'K7Q2M9', 'fixed');

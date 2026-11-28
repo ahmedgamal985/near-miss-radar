@@ -64,6 +64,8 @@ export function TourCard({ radar, onOpenRisk }: { radar: RadarView; onOpenRisk: 
     },
   ];
   const done = steps.filter((s) => state.done.includes(s.id)).length;
+  // The next thing to do gets the blue button; the other actions are plain buttons.
+  const nextId = steps.find((s) => s.action && !state.done.includes(s.id))?.id;
 
   return (
     <div className="card tour" style={{ marginBottom: 20 }}>
@@ -92,8 +94,9 @@ export function TourCard({ radar, onOpenRisk }: { radar: RadarView; onOpenRisk: 
                 <span className="muted">{s.text}</span>
               </div>
               {s.action && !ok && (
-                <button className="btn subtle" onClick={() => void s.action!.run()}>
+                <button className={s.id === nextId ? 'btn primary' : 'btn'} onClick={() => void s.action!.run()}>
                   {s.action.label}
+                  <Icon name="arrowRight" size={14} />
                 </button>
               )}
               <span className="vh">{ok ? 'Done' : 'Not done yet'}</span>

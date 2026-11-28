@@ -23,7 +23,8 @@ export const SECURITY_HEADERS: Record<string, string[]> = {
 };
 
 /** Inline SVG icons (Tabler outline, MIT). No external requests from the page. */
-const ICON: Record<HazardCategory | 'camera' | 'pin' | 'check' | 'shield', string> = {
+const ICON: Record<HazardCategory | 'camera' | 'pin' | 'check' | 'shield' | 'cloud', string> = {
+  cloud: '<path d="M7 18a4.6 4.4 0 0 1 0-9 5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7z"/><path d="M12 12v4m0 3h.01"/>',
   fall: '<path d="M12 4v10m-4-4 4 4 4-4M5 20h14"/>',
   struck_by: '<path d="M12 3v6m-3-3h6M5 21l4-8h6l4 8z"/>',
   electrical: '<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
@@ -61,9 +62,12 @@ textarea{min-height:96px;resize:vertical}
 .photo{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border:1.5px dashed var(--line);border-radius:12px;background:var(--card);color:var(--muted);cursor:pointer}
 .photo img{max-height:140px;max-width:100%;border-radius:8px}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:8px}
-.toggle input{width:44px;height:26px;accent-color:var(--accent)}
+.toggle input{width:44px;height:26px;accent-color:var(--accent)}.toggle label{flex:1;min-height:44px;display:flex;align-items:center;cursor:pointer}
+::placeholder{color:var(--muted);opacity:1}
 .send{display:block;width:100%;margin-top:22px;min-height:56px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:inherit;font-size:17px;font-weight:600;cursor:pointer}
 .send[disabled]{opacity:.6}
+.send.secondary{background:transparent;color:var(--accent);border:1px solid var(--line);margin-top:12px}
+.note{background:var(--ok-bg);color:var(--text);border-radius:12px;padding:12px;margin:0 0 16px}.note a{color:var(--accent)}
 .error{color:var(--danger);background:var(--danger-bg);border-radius:10px;padding:10px 12px;margin-top:12px;display:none}
 .muted{color:var(--muted);font-size:14px}.hidden{display:none}.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.photo:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 .code{font:600 34px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:6px;text-align:center;padding:16px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin:12px 0}
@@ -71,7 +75,7 @@ textarea{min-height:96px;resize:vertical}
 .steps{list-style:none;padding:0;margin:16px 0}.steps li{display:flex;gap:10px;align-items:center;padding:8px 0;color:var(--muted)}
 .steps li.done{color:var(--text)}.steps .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
 .steps li.done .dot{border-color:var(--ok);background:var(--ok);color:var(--card)}
-header .spacer{flex:1}.lang{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;max-width:120px}
+header .spacer{flex:1}.lang{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;max-width:120px;min-height:44px}
 `;
 
 function shell(title: string, body: string, i18n = false): string {
@@ -93,6 +97,7 @@ export function reportPage(site: Site, zoneId: string | null): string {
   ].join('');
 
   const body = `${headerHtml(site.name)}
+<div id="sent-later" class="note hidden" role="status"><span data-i18n="sentLater">Your saved report was sent. Your code:</span> <b id="sent-later-code" dir="ltr"></b> <a id="sent-later-link" href="#" data-i18n="checkStatus">Check status</a></div>
 <section id="form-view">
 <h1 data-i18n="reportTitle">Report a hazard</h1>
 <p class="muted" data-i18n="reportIntro">Something that could hurt someone? Tell us in under a minute. You don't need to give your name.</p>
@@ -117,7 +122,15 @@ export function reportPage(site: Site, zoneId: string | null): string {
 <p class="muted" data-i18n="sentText">Your report was sent to the safety team. Save this code to check what happened:</p>
 <div class="code" id="code" dir="ltr"></div>
 <a class="send" id="status-link" style="text-decoration:none;line-height:56px" href="#" data-i18n="checkStatus">Check status</a>
-<button class="send" id="another" style="background:transparent;color:var(--accent);border:1px solid var(--line)" type="button" data-i18n="another">Report something else</button>
+<button class="send secondary" id="another" type="button" data-i18n="another">Report something else</button>
+</section>
+<section id="saved-view" class="hidden center" aria-live="polite">
+<div class="badge" style="background:var(--warn-bg);color:var(--text)">${svg('cloud', 32)}</div>
+<h1 data-i18n="savedTitle">Saved on your phone</h1>
+<p class="muted" data-i18n="savedText">No signal right now. Your report is saved on this phone and will be sent by itself when the signal comes back. Keep this page open, or open it again later.</p>
+<p id="saved-state" role="status" data-i18n="savedWaiting">Waiting for signal...</p>
+<button class="send" id="retry" type="button" data-i18n="retryNow">Try sending now</button>
+<button class="send secondary" id="another2" type="button" data-i18n="another">Report something else</button>
 </section>
 <script>
 (function(){
@@ -126,15 +139,36 @@ var params=new URLSearchParams(location.search);var hazard=null;var photo=null;v
 var $=function(id){return document.getElementById(id)};
 var memDevice=null;function newId(){var a=new Uint8Array(18);crypto.getRandomValues(a);return btoa(String.fromCharCode.apply(null,a)).replace(/[+/=]/g,function(c){return c=='+'?'-':c=='/'?'_':''})}function device(){try{var d=localStorage.getItem('nmr-device');if(!d){d=newId();localStorage.setItem('nmr-device',d)}return d}catch(e){return memDevice||(memDevice=newId())}}
 document.querySelectorAll('[data-hazard]').forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';document.querySelectorAll('[data-hazard]').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',on?'true':'false');hazard=on?b.dataset.hazard:null;hideError()})});
-$('another').addEventListener('click',function(){location.reload()});
+$('another').addEventListener('click',function(){location.reload()});$('another2').addEventListener('click',function(){location.reload()});
 $('anon').addEventListener('change',function(){$('name-row').classList.toggle('hidden',this.checked)});
 var SUB=newId();$('photo').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;compressing=true;$('photo-text').textContent=t('preparingPhoto');var img=new Image();var url=URL.createObjectURL(f);img.onload=function(){try{var max=1280,w=img.width,h=img.height,s=Math.min(1,max/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',0.72);var prev=$('photo-preview');prev.textContent='';var p=document.createElement('img');p.src=photo;p.alt='Selected photo';prev.appendChild(p);$('photo-icon').classList.add('hidden');$('photo-text').textContent=t('changePhoto');hideError()}catch(e){photo=null;$('photo-text').textContent=t('takePhoto');showError(t('errPhotoRead'))}finally{compressing=false;URL.revokeObjectURL(url)}};img.onerror=function(){compressing=false;photo=null;URL.revokeObjectURL(url);$('photo-text').textContent=t('takePhoto');showError(t('errPhotoRead'))};img.src=url});
 function showError(m){var e=$('error');e.textContent=m;e.style.display='block'}function hideError(){$('error').style.display='none'}
 $('send').addEventListener('click',function(){if(compressing){showError(t('errPhotoBusy'));return}var text=$('text').value.trim();if(!text&&!photo&&!hazard){showError(t('errEmpty'));return}
 var btn=this;btn.disabled=true;btn.textContent=t('sending');
-fetch(location.pathname+location.search,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site:CFG.site,t:params.get('t'),zone:$('zone').value||null,hazard:hazard,text:text,anonymous:$('anon').checked,name:$('anon').checked?'':$('name').value,device:device(),submission:SUB,photo:photo,website:$('website').value})})
-.then(function(r){return r.json().then(function(j){return{ok:r.ok,status:r.status,j:j||{}}},function(){return{ok:false,status:r.status,j:{}}})}).then(function(res){if(!res.ok||!res.j.trackingCode){var m=res.status==429?t('errTooMany'):res.j.error===${scriptJson('Add a few words, a photo, or pick what you saw.')}?t('errEmpty'):(res.j.error||t('errGeneric'));var er=new Error(m);er.name='ServerError';throw er}$('code').textContent=res.j.trackingCode;var q=new URLSearchParams({site:CFG.site,t:params.get('t'),status:res.j.trackingCode});$('status-link').href='?'+q.toString();$('form-view').classList.add('hidden');$('done-view').classList.remove('hidden');window.scrollTo(0,0)})
-.catch(function(e){showError(e&&e.name==='ServerError'?e.message:t('errOffline'));btn.disabled=false;btn.textContent=t('send')})});
+var item={u:location.pathname+location.search,b:JSON.stringify({site:CFG.site,t:params.get('t'),zone:$('zone').value||null,hazard:hazard,text:text,anonymous:$('anon').checked,name:$('anon').checked?'':$('name').value,device:device(),submission:SUB,photo:photo,website:$('website').value}),s:SUB,at:Date.now()};
+post(item).then(function(res){if(res.kind==='ok'){showDone(res.code,item);return}
+if(res.kind==='retry'&&res.status!==429){queue(item);showSaved();return}
+var m=res.status==429?t('errTooMany'):res.j&&res.j.error===${scriptJson('Add a few words, a photo, or pick what you saw.')}?t('errEmpty'):(res.j&&res.j.error||t('errGeneric'));showError(m);btn.disabled=false;btn.textContent=t('send')})});
+// Offline outbox: construction sites often have no signal. A report that can't be sent is kept
+// on the phone and sent when the signal comes back. Each item carries its submission id, so the
+// server turns a repeated send into the same report, never a duplicate.
+function post(it){return fetch(it.u,{method:'POST',headers:{'Content-Type':'application/json'},body:it.b}).then(function(r){return r.json().then(function(j){return{r:r,j:j||{}}},function(){return{r:r,j:{}}})}).then(function(x){if(x.r.ok&&x.j.trackingCode)return{kind:'ok',code:x.j.trackingCode};if(x.r.status==429||x.r.status>=500)return{kind:'retry',status:x.r.status,j:x.j};return{kind:'drop',status:x.r.status,j:x.j}},function(){return{kind:'retry',status:0}})}
+var OB='nmr-outbox',WEEK=7*864e5,box=[];try{box=JSON.parse(localStorage.getItem(OB)||'[]');if(!Array.isArray(box))box=[]}catch(e){box=[]}
+box=box.filter(function(it){return it&&typeof it.u==='string'&&typeof it.b==='string'&&Date.now()-it.at<WEEK});
+function save(){try{if(box.length)localStorage.setItem(OB,JSON.stringify(box));else localStorage.removeItem(OB)}catch(e){}}
+function queue(it){box=box.filter(function(x){return x.s!==it.s});box.push(it);if(box.length>10)box=box.slice(-10);save()}
+function statusHref(it,code){var b={};try{b=JSON.parse(it.b)}catch(e){}return '?'+new URLSearchParams({site:b.site||CFG.site,t:b.t||params.get('t')||'',status:code}).toString()}
+function showDone(code,it){$('code').textContent=code;$('status-link').href=statusHref(it,code);['form-view','saved-view','sent-later'].forEach(function(id){$(id).classList.add('hidden')});$('done-view').classList.remove('hidden');window.scrollTo(0,0)}
+function showSaved(){$('form-view').classList.add('hidden');$('saved-view').classList.remove('hidden');$('saved-state').textContent=t('savedWaiting');window.scrollTo(0,0)}
+var flushing=false;function flush(){if(flushing||!box.length)return;flushing=true;$('saved-state').textContent=t('sending');var list=box.slice();
+(function next(i){if(i>=list.length){flushing=false;save();$('saved-state').textContent=t('savedWaiting');return}var it=list[i];
+post(it).then(function(res){if(res.kind==='retry'){flushing=false;save();$('saved-state').textContent=t('savedWaiting');return}
+box=box.filter(function(x){return x.s!==it.s});save();
+if(res.kind==='ok'){if(it.s===SUB)showDone(res.code,it);else{$('sent-later-code').textContent=res.code;$('sent-later-link').href=statusHref(it,res.code);$('sent-later').classList.remove('hidden')}}
+else if(it.s===SUB){$('saved-view').classList.add('hidden');$('form-view').classList.remove('hidden');btn0.disabled=false;btn0.textContent=t('send');showError(res.j&&res.j.error||t('errGeneric'))}
+next(i+1)})})(0)}
+var btn0=$('send');$('retry').addEventListener('click',flush);window.addEventListener('online',flush);setInterval(function(){if(box.length&&navigator.onLine!==false)flush()},20000);
+if(box.length)setTimeout(flush,500);
 })();
 </script>`;
   return shell(`Report a hazard - ${site.name}`, body, true);
