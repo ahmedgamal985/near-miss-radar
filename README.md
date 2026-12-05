@@ -19,7 +19,7 @@ Built for **Codegeist 2026: Apps for Specialized Industries**.
 - **Proof, not promises.** A fix task can't close the risk without a photo; the risk story then shows the hazard as reported next to the photo of the fix.
 - **The worker closes the loop.** The reporter's status page says "Fixed. Thank you." and, if the hazard is back, one tap on "Yes, it's still there" reopens the risk as a recurrence.
 - **The real site plan.** Admins upload a plan image and place each zone; the Radar pins every zone's risk where it is.
-- **Rovo agent and MCP server** with four read-only tools, filtered by the asking user's permissions.
+- **Rovo agent and MCP server** with four read-only tools, filtered by the asking user's permissions, plus an open-source agent skill ([SKILL.md](skills/near-miss-radar/SKILL.md)).
 
 ## How it works
 
@@ -69,7 +69,7 @@ Prefer your own space? Choose it under *Use a service space you already have*. I
 | Everyone | *Shift briefing* | Printable "watch out for today" sheet for the start of each shift. |
 | Safety lead | *Shift briefing > Publish weekly report to Confluence* | A Confluence page for the safety meeting: the week's numbers, open risks with evidence and actions, and what was fixed. Created as the user; no reporter names. |
 | Anyone with Rovo | Rovo chat, agent **Safety Radar** | "What are the most dangerous risks on site right now?" Read-only answers with levels, report counts and recommended actions. |
-| Any AI assistant | Atlassian MCP server (`rovo:mcp`) | Tools `get-top-risks`, `get-risk-story`, `get-risk-context`, `get-shift-briefing`. A site admin enables them under *Admin > Apps > Sites > Connected apps*; clients connect to `https://mcp.atlassian.com/forge/fada3ecb-b7bb-478c-b2a4-e582868ea4cb`. |
+| Any AI assistant | Atlassian MCP server (`rovo:mcp`) | Tools `get-top-risks`, `get-risk-story`, `get-risk-context`, `get-shift-briefing`. A site admin enables them under *Admin > Apps > Sites > Connected apps*; clients connect to `https://mcp.atlassian.com/forge/fada3ecb-b7bb-478c-b2a4-e582868ea4cb`. The open-source skill [`skills/near-miss-radar/SKILL.md`](skills/near-miss-radar/SKILL.md) teaches any agent when to call each tool and how to answer. |
 
 ## Privacy and security
 
@@ -85,7 +85,7 @@ Prefer your own space? Choose it under *Use a service space you already have*. I
 ```bash
 npm install
 npm run typecheck
-npm test                       # 205 tests: engine, pipeline, intake security, permissions, concurrency, evaluation
+npm test                       # 209 tests: engine, pipeline, intake security, permissions, concurrency, evaluation, agent skill
 EVAL_WRITE=1 npx vitest run eval   # re-run the 100-report evaluation and rewrite eval/RESULTS.md
 cd static/radar && npm install && npm run build
 forge deploy -e development
