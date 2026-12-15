@@ -24,3 +24,23 @@ jobs:
         run: |
           npm ci
           npm run build
+
+  fsrt:
+    # Atlassian's open-source Forge security scanner (github.com/atlassian-labs/FSRT), pinned release + checksum.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install FSRT v0.1.1
+        run: |
+          curl -fsSL -o fsrt.tar.gz https://github.com/atlassian-labs/FSRT/releases/download/v0.1.1/fsrt-linux-x86_64.tar.gz
+          echo "ee850fb534c7bb136acd7459ad4cb01191fe4a7f4d271692c8c164929be5c113  fsrt.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/fsrt" && tar -xzf fsrt.tar.gz -C "$RUNNER_TEMP/fsrt" && rm fsrt.tar.gz
+          echo "FSRT=$(find "$RUNNER_TEMP/fsrt" -type f -name fsrt | head -1)" >> "$GITHUB_ENV"
+      - name: FSRT version and scanners
+        run: |
+          "$FSRT" --version
+          "$FSRT" --help
+      - name: FSRT default scanners
+        run: '"$FSRT" --verbose .'
+      - name: FSRT opt-in scanners (code execution, SQL injection, secret logging)
+        run: '"$FSRT" --verbose --scanners arbitrary-code-execution,sql-injection,secret-logging .'

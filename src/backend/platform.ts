@@ -3,7 +3,8 @@
  * thin; the logic it calls is tested without Forge.
  */
 import { forgeLlm } from './ai/llm';
-import { SqlRepo, forgeSqlPort } from './db/sqlRepo';
+import { SqlRepo, forgeSqlPort, type SqlPort } from './db/sqlRepo';
+import { hashLegacyReporterRefs } from './db/cleanup';
 import type { Repo } from './db/repo';
 import { forgeJira, type ForgeJira } from './jira/forgeJira';
 
@@ -15,6 +16,21 @@ export const INTAKE_WEBTRIGGER = 'report-intake';
 export const RATE_LIMIT = { max: 60, windowMinutes: 10 } as const;
 
 let repoPromise: Promise<Repo> | null = null;
+const CLEANUP_KEY = 'cleanup-reporter-refs-v1';
+
+/** Replace account ids stored by earlier versions, once per install. Never blocks the app. */
+async function cleanupOnce(port: SqlPort): Promise<void> {
+  try {
+    const { kvs } = await import('@forge/kvs');
+    if (await kvs.get(CLEANUP_KEY)) return;
+    const changed = await hashLegacyReporterRefs(port);
+    await kvs.set(CLEANUP_KEY, new Date().toISOString());
+    log('old account ids replaced', { changed });
+  } catch (err) {
+    log('account id cleanup skipped', { error: err instanceof Error ? err.message.slice(0, 300) : String(err) });
+  }
+}
+
 /**
  * The database is created right after install by a background job, but a user
  * can open the app before that job runs. So the first use in each runtime also
@@ -30,7 +46,13 @@ export function getRepo(): Promise<Repo> {
         const applied = await runMigrations();
         if (applied.length) log('migrations applied on demand', { applied });
       } catch (err) {
-        log('on-demand migration skipped', { attempt, error: err instanceof Error ? err.message : String(err) });
+        const cause = (err as { cause?: unknown }).cause;
+        log('on-demand migration skipped', {
+          attempt,
+          error: err instanceof Error ? err.message : String(err),
+          // The SQL error behind "Failed to execute migration" (no data, only the database's message).
+          cause: cause instanceof Error ? cause.message.slice(0, 300) : cause ? String(cause).slice(0, 300) : null,
+        });
       }
       try {
         await port.query('SELECT id FROM sites LIMIT 1');
@@ -40,6 +62,7 @@ export function getRepo(): Promise<Repo> {
         await new Promise((r) => setTimeout(r, 1500));
       }
     }
+    await cleanupOnce(port);
     return new SqlRepo(port);
   })().catch((err) => {
     repoPromise = null;

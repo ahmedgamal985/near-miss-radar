@@ -267,7 +267,7 @@ export function RiskStory({ clusterId, onBack, isAdmin = false, onOpenSettings }
 
       {r.fixIssueKey && <FixPhotosCard clusterId={clusterId} status={r.status} />}
 
-      <RiskContextCard ctx={ctx} error={ctxError} isAdmin={isAdmin} onOpenSettings={onOpenSettings} />
+      <RiskContextCard ctx={ctx} error={ctxError} isAdmin={isAdmin} onOpenSettings={onOpenSettings} fixed={r.status === 'resolved'} />
 
       <div className="grid-2">
         <div className="card">

@@ -68,6 +68,14 @@ describe('who can act', () => {
     expect((await h.startFix({ clusterId: 'rc-1' })).ok).toBe(true);
   });
 
+  it('records that a person acted, never which Atlassian account', async () => {
+    granted = new Set(['BROWSE_PROJECTS', 'EDIT_ISSUES', 'CREATE_ISSUES']);
+    expect((await handlers().startFix({ clusterId: 'rc-1' })).ok).toBe(true);
+    const events = await repo.listEvents('rc-1');
+    expect(events.at(-1)).toMatchObject({ kind: 'fix_started', actor: 'user' });
+    expect(JSON.stringify(events)).not.toContain('acc-lead');
+  });
+
   it('only lets project admins dismiss a high risk', async () => {
     granted = new Set(['BROWSE_PROJECTS', 'EDIT_ISSUES']);
     const h = handlers();

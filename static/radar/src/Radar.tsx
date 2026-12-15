@@ -7,6 +7,8 @@ import { DEMO_COORDS, PlanCanvas, type PlanMarker } from './SitePlanMap';
 import { TourCard } from './TourCard';
 
 const REFRESH_MS = 30_000;
+/** While new reports are being analysed, check more often so their risks appear without a manual refresh. */
+const ANALYSING_REFRESH_MS = 5_000;
 
 const FILL: Record<RiskLevel | 'none', string> = {
   high: 'var(--c-danger-bg)',
@@ -207,6 +209,15 @@ export function Radar({ siteId, onOpenRisk }: { siteId: string; onOpenRisk: (clu
     return () => clearInterval(id);
   }, [load]);
 
+  const analysing = radar?.analysing ?? 0;
+  useEffect(() => {
+    if (!analysing) return;
+    const id = setInterval(() => {
+      if (document.visibilityState === 'visible') void load();
+    }, ANALYSING_REFRESH_MS);
+    return () => clearInterval(id);
+  }, [analysing, load]);
+
   if (error && !radar) return <ErrorBanner message={error} onRetry={load} />;
   if (missing) return <Empty icon="alert" title="This site no longer exists">It may have been removed. Pick another site from the list above.</Empty>;
   if (!radar) {
@@ -283,7 +294,15 @@ export function Radar({ siteId, onOpenRisk }: { siteId: string; onOpenRisk: (clu
               </button>
             )}
           </div>
-          {risks.length === 0 ? (
+          {radar.analysing > 0 && (
+            <div className="banner info row" role="status" aria-live="polite">
+              <span className="dot-pulse" aria-hidden="true" />
+              <span>
+                Analysing {plural(radar.analysing, 'new report')}. {risks.length === 0 ? 'Their risks' : 'Any new risks'} appear here within a minute or two.
+              </span>
+            </div>
+          )}
+          {risks.length === 0 && radar.analysing > 0 && !zoneFilter ? null : risks.length === 0 ? (
             <Empty icon="check" title={zoneFilter ? 'Nothing open here' : 'No open risks'}>
               {zoneFilter ? 'No linked hazards in this zone right now.' : 'New near-miss reports will show up here as soon as they arrive.'}
             </Empty>

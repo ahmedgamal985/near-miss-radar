@@ -151,20 +151,25 @@ interface DemoReport {
   anonymous: boolean;
 }
 
-/** A realistic week on site. Times are site-local hours. */
+/**
+ * A realistic week on site. Times are site-local hours. The three Gate 4 reports fall on the
+ * evening, night and morning shifts, so the story shows three people, three shifts, three languages.
+ * They come 31 h and then 11 h apart, so the story also shows reports coming in faster, and Gate 4
+ * stays the top risk, at High, whatever hour the demo is loaded.
+ */
 const DEMO_REPORTS: DemoReport[] = [
-  { zone: 'gate-4', hazard: 'fall', text: 'السقالة عند البوابة ٤ بتتهز لما حد بيطلع عليها', daysAgo: 3, hour: 7, anonymous: false },
-  { zone: 'gate-4', hazard: null, text: 'گیٹ 4 والے سکیفولڈ سے ایک کیل باہر نکلی ہوئی ہے', daysAgo: 1, hour: 23, anonymous: false },
-  { zone: 'gate-4', hazard: 'fall', text: 'Plank on the scaffold steps at gate 4 is cracked. I nearly slipped.', daysAgo: 0, hour: 10, anonymous: true },
+  { zone: 'gate-4', hazard: 'fall', text: 'السقالة عند البوابة ٤ بتتهز لما حد بيطلع عليها', daysAgo: 3, hour: 16, anonymous: false },
+  { zone: 'gate-4', hazard: null, text: 'گیٹ 4 والے سکیفولڈ سے ایک کیل باہر نکلی ہوئی ہے', daysAgo: 2, hour: 23, anonymous: false },
+  { zone: 'gate-4', hazard: 'fall', text: 'Plank on the scaffold steps at gate 4 is cracked. I nearly slipped.', daysAgo: 1, hour: 10, anonymous: true },
   { zone: 'crane-area', hazard: 'struck_by', text: 'Load swung over the walkway during the lift, nobody was stopping people.', daysAgo: 2, hour: 9, anonymous: true },
   { zone: 'crane-area', hazard: 'struck_by', text: 'क्रेन का लोड लोगों के ऊपर से गुजर रहा था', daysAgo: 1, hour: 15, anonymous: false },
   { zone: 'floor-3', hazard: 'slip_trip', text: 'Oil on the floor near the stairs on level 3', daysAgo: 4, hour: 11, anonymous: false },
-  { zone: 'warehouse', hazard: 'electrical', text: 'Bare cable hanging from the panel in the warehouse, sparks yesterday', daysAgo: 0, hour: 8, anonymous: true },
+  { zone: 'warehouse', hazard: 'electrical', text: 'Bare cable hanging from the panel in the warehouse, sparks yesterday', daysAgo: 0, hour: 7, anonymous: true },
   { zone: 'parking', hazard: null, text: 'Canteen is too crowded at lunch', daysAgo: 2, hour: 12, anonymous: true },
 ];
 
 /** Local time on a past day in the site's time zone (approximate DST-safe offset). */
-function localTimeAgo(now: Date, timeZone: string, daysAgo: number, hour: number): string {
+function localTimeAgo(now: Date, timeZone: string, daysAgo: number, hour: number): Date {
   const offsetMin = (() => {
     const parts = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'longOffset' }).formatToParts(now);
     const m = /GMT([+-])(\d{2}):?(\d{2})?/.exec(parts.find((p) => p.type === 'timeZoneName')?.value ?? '');
@@ -173,9 +178,19 @@ function localTimeAgo(now: Date, timeZone: string, daysAgo: number, hour: number
   const local = new Date(now.getTime() + offsetMin * 60_000);
   local.setUTCDate(local.getUTCDate() - daysAgo);
   local.setUTCHours(hour, 0, 0, 0);
-  const iso = new Date(local.getTime() - offsetMin * 60_000);
-  // Never in the future.
-  return (iso > now ? new Date(now.getTime() - 60_000) : iso).toISOString();
+  return new Date(local.getTime() - offsetMin * 60_000);
+}
+
+/**
+ * When each demo report happened. The whole week moves back a day as one block when a report's hour
+ * hasn't come yet today, so nothing is in the future and the gaps between reports never change:
+ * every report keeps its shift, and the risk scores are the same whatever time the demo is loaded.
+ */
+export function demoTimes(now: Date, timeZone: string, reports: readonly { daysAgo: number; hour: number }[]): string[] {
+  for (let back = 0; ; back++) {
+    const times = reports.map((d) => localTimeAgo(now, timeZone, d.daysAgo + back, d.hour));
+    if (times.every((t) => t <= now)) return times.map((t) => t.toISOString());
+  }
 }
 
 export interface DemoDeps {
@@ -275,6 +290,7 @@ async function fileDemoReports(
   const context = already.size === 0 && deps.context ? createDemoContext(deps.context, target.projectKey, deps.assigneeAccountId).catch(() => undefined) : null;
   // Filed in parallel: a new service space can take several seconds per request, and the
   // whole demo has to finish well inside the resolver time limit.
+  const times = demoTimes(now, site.timeZone, ordered);
   const results = await Promise.allSettled(
     ordered.map(async (d, i) => {
       if (already.has(d.text)) return false;
@@ -288,7 +304,7 @@ async function fileDemoReports(
 
 Demo report. Tracking code: ${trackingCode}`,
       });
-      const observedAt = localTimeAgo(now, site.timeZone, d.daysAgo, d.hour);
+      const observedAt = times[i]!;
       const intake: IntakeProperty = { siteId: site.id, zoneId: zone?.id ?? null, hazardHint: d.hazard, trackingCode, channel: 'qr' };
       await deps.jira.setIntakeProperty(issue.key, intake);
       // The database record is what the pipeline trusts (same as a real QR report).

@@ -75,4 +75,12 @@ export const MIGRATIONS: ReadonlyArray<readonly [name: string, statement: string
       KEY ix_events_cluster (cluster_id, id)
     )`,
   ],
+  // The app stores no Atlassian account ids (Dec 2026). This one-time cleanup removes the ones earlier
+  // versions wrote in the risk history; reports are cleaned in code (db/cleanup.ts), since Forge SQL
+  // does not allow SHA2 in app queries.
+  [
+    'v005_events_without_account_ids',
+    // The risk history now records only that a person acted; which account is in Jira's own history.
+    `UPDATE cluster_events SET actor = 'user' WHERE actor NOT IN ('system', 'user')`,
+  ],
 ];

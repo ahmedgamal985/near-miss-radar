@@ -75,6 +75,7 @@ Prefer your own space? Choose it under *Use a service space you already have*. I
 
 - **Anonymous by default.** No name, phone number, IP address or location is stored for anonymous reports. Repeat reports from the same phone are recognised through a random per-site pseudonym, hashed so it can't be linked across sites or back to the phone.
 - **Public report page hardening.** Per-site secret token in every QR link (timing-safe comparison, rotatable), strict input validation, size limits, bot honeypot, per-site rate limit, Content-Security-Policy, `no-referrer`, HTML escaping, and generic error messages.
+- **No Atlassian account ids stored.** Signed-in reporters are counted through a per-site hash of their account id, and the risk history records that a person acted, not which account.
 - **Data stays on Atlassian.** Storage is Forge SQL; AI runs on Forge LLMs. No external services.
 - **Report text is untrusted.** The AI is called with a forced, schema-validated tool call and told to treat report text as data. AI output is never rendered as HTML.
 - **Per-user permissions.** Viewing a site needs *Browse projects* on its space; acting on a risk needs *Edit work items*; settings, QR links and demo data need Jira admin.
@@ -85,7 +86,7 @@ Prefer your own space? Choose it under *Use a service space you already have*. I
 ```bash
 npm install
 npm run typecheck
-npm test                       # 209 tests: engine, pipeline, intake security, permissions, concurrency, evaluation, agent skill
+npm test                       # 216 tests: engine, pipeline, intake security, permissions, concurrency, evaluation, agent skill
 EVAL_WRITE=1 npx vitest run eval   # re-run the 100-report evaluation and rewrite eval/RESULTS.md
 cd static/radar && npm install && npm run build
 forge deploy -e development

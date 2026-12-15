@@ -1,6 +1,6 @@
 # Near-Miss Radar: Privacy Policy
 
-_Last updated: November 22, 2026_
+_Last updated: December 5, 2026_
 
 Near-Miss Radar is an Atlassian Forge app that helps safety teams collect and act on near-miss and hazard reports in Jira Service Management. This policy explains what data the app handles and why.
 
@@ -14,8 +14,8 @@ Near-Miss Radar runs entirely on Atlassian Forge. All data is stored in Atlassia
 - **Reporter information:**
   - Anonymous QR reports (the default): no name, phone number, email, IP address or location is stored. A random per-device pseudonym, hashed with a per-site secret, is stored so repeat reports from the same phone can be recognised. It cannot be linked back to the phone or across sites.
   - Named QR reports: the name the reporter chose to type.
-  - Reports filed through the Jira Service Management portal: the reporter's Atlassian account ID.
-- **Risk stories:** links between reports, risk scores, status and history.
+  - Reports filed through the Jira Service Management portal: a pseudonym of the reporter's Atlassian account ID, hashed with a per-site secret, used only to count how many different people reported a hazard. The account ID itself is not stored by the app.
+- **Risk stories:** links between reports, risk scores, status and history. The history records that a person acted (for example, started a fix), not which account; Jira's own history keeps that.
 - **Site settings:** site name, time zone, zones and their alternative names, shifts, and a secret token used in QR links.
 - **Abuse protection:** short-lived counters for rate limiting and duplicate-submission protection (automatically deleted after at most one day).
 

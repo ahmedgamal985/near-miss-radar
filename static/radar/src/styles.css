@@ -159,6 +159,10 @@ textarea.input { height: auto; min-height: 84px; padding: 8px 10px; resize: vert
 .banner { border-radius: var(--radius); padding: 10px 14px; margin-bottom: 16px; }
 .banner.error { background: var(--c-danger-bg); color: var(--c-danger-text); }
 .banner.ok { background: var(--c-ok-bg); color: var(--c-ok-text); }
+.banner.info { background: var(--c-info-bg); color: var(--c-info-text); gap: 10px; flex-wrap: nowrap; }
+.banner.info > span:last-child { flex: 1; min-width: 0; }
+.dot-pulse { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+@media (prefers-reduced-motion: no-preference) { .dot-pulse { animation: dotpulse 1.2s ease-in-out infinite; } @keyframes dotpulse { 50% { opacity: 0.3; } } }
 .skeleton { background: linear-gradient(90deg, var(--c-sunken), var(--c-neutral), var(--c-sunken)); background-size: 200% 100%; border-radius: var(--radius); }
 @media (prefers-reduced-motion: no-preference) { .skeleton { animation: shimmer 1.4s linear infinite; } @keyframes shimmer { to { background-position: -200% 0; } } }
 .empty { text-align: center; padding: 40px 16px; }

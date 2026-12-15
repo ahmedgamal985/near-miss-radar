@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { MemoryRepo } from '../src/backend/db/memoryRepo';
 import { ConflictError } from '../src/backend/db/repo';
+import { reporterKey } from '../src/backend/intake/submission';
 import { FIX_TASK_LABEL, MAX_ADJUDICATIONS, processReport, type PipelineDeps } from '../src/backend/pipeline/processReport';
 import { SITE, dubai } from './fixtures';
 import { FakeJira, fileQrReport, scriptedLlm } from './helpers';
@@ -82,7 +83,7 @@ describe('processReport: trust model', () => {
     expect(await processReport(deps, '50')).toMatchObject({ kind: 'processed', event: { kind: 'created' } });
     const rec = (await repo.getReport('50'))!;
     expect(rec.channel).toBe('portal');
-    expect(rec.report.reporterRef).toBe('user:mallory');
+    expect(rec.report.reporterRef).toBe(`user:${reporterKey('mallory', 'x'.repeat(32))}`);
     expect(rec.report.anonymous).toBe(false);
     expect(rec.report.hasPhoto).toBe(false);
     expect(rec.trackingCode).toBeNull();
@@ -118,7 +119,9 @@ describe('processReport: filtering and fallbacks', () => {
     const rec = (await repo.getReport('13'))!;
     expect(rec).toMatchObject({ channel: 'portal' });
     expect(rec.report.zoneId).toBe('gate-4');
-    expect(rec.report.reporterRef).toBe('user:acc-1');
+    expect(rec.report.reporterRef).toBe(`user:${reporterKey('acc-1', 'x'.repeat(32))}`);
+    // No Atlassian account id is stored, only a per-site hash of it.
+    expect(JSON.stringify(rec)).not.toContain('acc-1');
   });
 
   it('keeps working when the AI is down', async () => {

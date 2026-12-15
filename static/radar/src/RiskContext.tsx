@@ -3,7 +3,7 @@ import type { RiskContextView } from './types';
 import { Icon, Skeleton } from './ui';
 
 /** "Context from Teamwork Graph": related work, the procedure to follow and who to involve. */
-export function RiskContextCard({ ctx, error, isAdmin, onOpenSettings }: { ctx: RiskContextView | null; error: string | null; isAdmin: boolean; onOpenSettings?: () => void }) {
+export function RiskContextCard({ ctx, error, isAdmin, onOpenSettings, fixed = false }: { ctx: RiskContextView | null; error: string | null; isAdmin: boolean; onOpenSettings?: () => void; fixed?: boolean }) {
   return (
     <section className="card context" aria-labelledby="context-title" style={{ marginBottom: 20 }}>
       <div className="row" style={{ marginBottom: 4 }}>
@@ -31,7 +31,9 @@ export function RiskContextCard({ ctx, error, isAdmin, onOpenSettings }: { ctx: 
               <Icon name="refresh" size={18} />
               <div>
                 <b>Fixed here before: {ctx.fixedBefore.key}</b>
-                The same hazard came back after that fix. Check why it didn't hold before fixing it again.
+                {fixed
+                  ? 'The same hazard came back after that fix once. Check that this fix holds.'
+                  : "The same hazard came back after that fix. Check why it didn't hold before fixing it again."}
               </div>
             </div>
           )}

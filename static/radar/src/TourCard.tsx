@@ -59,7 +59,7 @@ export function TourCard({ radar, onOpenRisk }: { radar: RadarView; onOpenRisk: 
     {
       id: 'rovo',
       title: 'Ask the Safety Radar agent in Rovo',
-      text: '"Who should fix the Gate 4 scaffold, and which procedure applies?"',
+      text: 'Open Rovo chat (top right in Jira), pick Safety Radar and ask: "Who should fix the Gate 4 scaffold, and which procedure applies?" No Rovo on your site? Skip this one.',
       action: { label: 'Mark as done', run: () => (markTour('rovo'), refresh()) },
     },
   ];

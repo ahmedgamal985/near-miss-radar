@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { startFixForCluster, onIssueUpdated } from '../src/backend/actions/riskActions';
 import { MemoryRepo } from '../src/backend/db/memoryRepo';
 import { processReport } from '../src/backend/pipeline/processReport';
-import { DEMO_SITE, ValidationError, qrLinks, rotateIntakeToken, saveSiteSettings, seedDemo, slug } from '../src/backend/sites';
+import { DEMO_SITE, ValidationError, demoTimes, qrLinks, rotateIntakeToken, saveSiteSettings, seedDemo, slug } from '../src/backend/sites';
 import { buildBriefing, buildRadar, buildRiskStory } from '../src/backend/views';
 import { adfToText, textToAdf } from '../src/backend/jira/adf';
 import { FakeJira, scriptedLlm } from './helpers';
@@ -96,9 +96,12 @@ describe('demo site end to end', () => {
     expect(site.isDemo).toBe(true);
     expect(site.site.name).toBe(DEMO_SITE.name);
 
+    // Before the AI has read them, the radar says they are being analysed instead of looking empty.
+    expect(await buildRadar(repo, out.siteId, NOW)).toMatchObject({ analysing: 8, risks: [] });
     for (const id of queued) await processReport({ repo, jira, llm, now: () => NOW }, id);
 
     const radar = (await buildRadar(repo, out.siteId, NOW))!;
+    expect(radar.analysing).toBe(0);
     expect(radar.risks[0]!.level).toBe('high');
     const scaffold = radar.risks.find((r) => r.zoneId === 'gate-4')!;
     expect(scaffold).toMatchObject({ level: 'high', reportCount: 3, reporterCount: 3, shiftCount: 3 });
@@ -110,7 +113,7 @@ describe('demo site end to end', () => {
 
     const story = (await buildRiskStory(repo, scaffold.id))!;
     expect(story.reports.map((r) => r.language)).toEqual(['Arabic', 'Urdu', 'English']);
-    expect(story.reports.map((r) => r.shift)).toEqual(['Morning', 'Night', 'Morning']);
+    expect(story.reports.map((r) => r.shift)).toEqual(['Evening', 'Night', 'Morning']);
     expect(story.timeline.at(-1)!.text).toMatch(/to high/);
 
     // Fix it and watch the radar, briefing and KPIs update.
@@ -125,6 +128,55 @@ describe('demo site end to end', () => {
     const brief = (await buildBriefing(repo, out.siteId, NOW))!;
     expect(brief.recentlyFixed[0]!.zoneName).toBe('Gate 4');
     expect(brief.watchOutFor[0]!.zoneName).toBe('Warehouse');
+  });
+
+  it('keeps Gate 4 the top risk, on three shifts, whatever hour the demo is loaded', async () => {
+    // Every hour of a day in Dubai. At 01:30 "today at 10:00" hasn't happened yet; late in the evening the
+    // week must not stretch, or Gate 4 would lose points and fall below the other risks.
+    // Severities as the production AI rates these reports: the warehouse cable and the crane load can
+    // kill (each a High risk on its own), the scaffold is severity 4, so Gate 4 must earn its place.
+    const realisticAi = scriptedLlm({
+      'Bare cable': { severity: 5, confidence: 0.9, category: 'electrical' },
+      'Load swung': { severity: 5, confidence: 0.9, category: 'struck_by' },
+      'क्रेन': { severity: 5, confidence: 0.9, category: 'struck_by' },
+      'السقالة': { severity: 4, category: 'fall' },
+      'سکیفولڈ': { severity: 3, category: 'fall' },
+      'Plank on the scaffold': { severity: 4, category: 'fall' },
+    });
+    const scores = new Set<number>();
+    for (let h = 0; h < 24; h++) {
+      const at = new Date(Date.UTC(2026, 10, 20, 20 + h, 30)).toISOString();
+      const r = new MemoryRepo();
+      const j = new FakeJira();
+      const q: string[] = [];
+      const now = () => new Date(at);
+      const out = await seedDemo({ repo: r, jira: j, enqueue: async (id) => void q.push(id), now }, { projectKey: 'SAFE', serviceDeskId: '1', requestTypeId: '10' });
+      for (const id of q) await processReport({ repo: r, jira: j, llm: realisticAi, now }, id);
+      const reports = await r.listReports(out.siteId, '1970-01-01T00:00:00.000Z', 50);
+      expect(reports.every((x) => new Date(x.report.createdAt) <= now())).toBe(true);
+      const risks = (await buildRadar(r, out.siteId, now()))!.risks;
+      const gate = risks.find((x) => x.zoneId === 'gate-4')!;
+      expect(risks[0]!.zoneId, at).toBe('gate-4');
+      expect(gate.level, at).toBe('high');
+      expect(gate.score, at).toBeGreaterThan(70); // above the single-report High risks
+      // The rivals are as strong as on a real site: both High.
+      expect(risks.filter((x) => x.zoneId === 'warehouse' || x.zoneId === 'crane-area').map((x) => x.level), at).toEqual(['high', 'high']);
+      expect(gate.shiftCount, at).toBe(3);
+      expect((await buildRiskStory(r, gate.id))!.reports.map((x) => x.shift), at).toEqual(['Evening', 'Night', 'Morning']);
+      scores.add(gate.score);
+    }
+    // Only the slow weekly fade of old reports moves the score, by a point or two.
+    expect(Math.max(...scores) - Math.min(...scores)).toBeLessThanOrEqual(4);
+  });
+
+  it('times the demo week with fixed gaps, never in the future', () => {
+    const week = [{ daysAgo: 3, hour: 16 }, { daysAgo: 2, hour: 23 }, { daysAgo: 0, hour: 10 }]; // any week
+    const gaps = (t: string[]) => t.slice(1).map((x, i) => Date.parse(x) - Date.parse(t[i]!));
+    const morning = demoTimes(new Date('2026-11-21T08:00:00.000Z'), 'Asia/Dubai', week); // 12:00 in Dubai
+    const night = demoTimes(new Date('2026-11-21T02:00:00.000Z'), 'Asia/Dubai', week); // 06:00, before 10:00
+    expect(morning[2]).toBe('2026-11-21T06:00:00.000Z');
+    expect(night[2]).toBe('2026-11-20T06:00:00.000Z');
+    expect(gaps(night)).toEqual(gaps(morning));
   });
 
   it('creates the demo fix work once, assigned to the admin, and closes the past fix', async () => {

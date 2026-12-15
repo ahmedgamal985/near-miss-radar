@@ -36,6 +36,8 @@ export interface RadarView {
   risks: RiskCard[];
   /** Fixed in the last 30 days, newest first, so their before-and-after stays one click away. */
   recentlyFixed: Array<RiskCard & { closedAt: string }>;
+  /** Reports that arrived but are still being read by the AI, so the radar can say so instead of looking empty. */
+  analysing: number;
   generatedAt: string;
 }
 
@@ -117,6 +119,7 @@ export async function buildRadar(repo: Repo, siteId: string, now: Date): Promise
     zones,
     risks,
     recentlyFixed: recentFixed.map((c) => ({ ...card(site, c, members), closedAt: c.closedAt! })),
+    analysing: recent.filter((r) => r.status === 'pending').length,
     generatedAt: now.toISOString(),
   };
 }

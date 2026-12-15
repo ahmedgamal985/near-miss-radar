@@ -38,6 +38,8 @@ export interface RadarView {
   zones: Array<{ id: string; name: string; plan: { x: number; y: number } | null; level: RiskLevel | null; openRisks: number; reports7d: number }>;
   risks: RiskCard[];
   recentlyFixed: Array<RiskCard & { closedAt: string }>;
+  /** Reports still being read by the AI. */
+  analysing: number;
   generatedAt: string;
 }
 

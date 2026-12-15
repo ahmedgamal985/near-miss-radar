@@ -119,6 +119,10 @@ export async function guard<T>(deps: Pick<ResolverDeps, 'log'>, name: string, fn
 }
 
 /** Resolver implementations, keyed by name. The Forge entry point registers each one. */
+// The risk history records that a person acted, never which account: Jira's own history has that,
+// and the app then stores no Atlassian account ids at all.
+const PERSON = 'user';
+
 export function resolverHandlers(deps: ResolverDeps, accountId: () => string) {
   return {
     /** Sites the current user can see, and whether they can configure them. */
@@ -185,7 +189,7 @@ export function resolverHandlers(deps: ResolverDeps, accountId: () => string) {
         .object({ clusterId: Id, assigneeAccountId: z.string().regex(/^[\w:-]{1,128}$/).optional() })
         .parse(payload);
       await clusterFor(deps, clusterId, 'act', ['CREATE_ISSUES']);
-      return startFixForCluster(deps, clusterId, accountId(), assigneeAccountId);
+      return startFixForCluster(deps, clusterId, PERSON, assigneeAccountId);
     },
 
     /** Before and after: the newest report photo next to the photo of the fix (as the current user). */
@@ -219,14 +223,14 @@ export function resolverHandlers(deps: ResolverDeps, accountId: () => string) {
       const { clusterId, reason } = z.object({ clusterId: Id, reason: z.string().max(500) }).parse(payload);
       // Dismissing a high risk is a big call: project admins only.
       await clusterFor(deps, clusterId, 'act-high-admin');
-      await dismissRisk(deps, clusterId, reason, accountId());
+      await dismissRisk(deps, clusterId, reason, PERSON);
       return true;
     },
 
     async reopen(payload: unknown) {
       const { clusterId } = z.object({ clusterId: Id }).parse(payload);
       await clusterFor(deps, clusterId, 'act');
-      await reopenRisk(deps, clusterId, accountId());
+      await reopenRisk(deps, clusterId, PERSON);
       return true;
     },
 

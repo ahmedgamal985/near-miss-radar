@@ -4,6 +4,7 @@ import { resolveZone } from '../../core/site';
 import type { HazardAnalysis, Report, RiskCluster, Site } from '../../core/types';
 import { adjudicate } from '../ai/adjudicate';
 import { analyzeReport, fallbackAnalysis, type AnalysisSource } from '../ai/analysis';
+import { reporterKey } from '../intake/submission';
 import type { LlmPort } from '../ai/llm';
 import { ConflictError, type Repo, type ReportRecord } from '../db/repo';
 import type { IssueSnapshot, JiraPort } from '../jira/port';
@@ -116,7 +117,8 @@ export async function processReport(deps: PipelineDeps, issueId: string): Promis
     siteId: site.id,
     zoneId: zone?.id ?? null,
     createdAt: trusted ? trusted.report.createdAt : new Date(issue.created).toISOString(),
-    reporterRef: trusted ? trusted.report.reporterRef : `user:${issue.reporterAccountId ?? issue.id}`,
+    // Signed-in reporters: a per-site hash of the account id, so no Atlassian account id is stored.
+    reporterRef: trusted ? trusted.report.reporterRef : `user:${reporterKey(issue.reporterAccountId, siteRec.intakeToken) ?? issue.id}`,
     anonymous: trusted?.report.anonymous ?? false,
     hasPhoto,
     analysis,

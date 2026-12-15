@@ -50,7 +50,7 @@ export type ClusterEventKind =
 export interface ClusterEvent {
   clusterId: string;
   kind: ClusterEventKind;
-  /** Atlassian account id, or "system". */
+  /** "user" (a person acted; which account is in Jira's own history) or "system". No account ids. */
   actor: string;
   detail: Record<string, unknown>;
   at: string;
