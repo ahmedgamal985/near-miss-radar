@@ -40,7 +40,15 @@ jobs:
         run: |
           "$FSRT" --version
           "$FSRT" --help
+      # The release binary offers: authentication, authorization, auth-header, permission, secret,
+      # secret-logging, runtime-version. Defaults are all but secret-logging, so run both. Fail on any finding.
       - name: FSRT default scanners
-        run: '"$FSRT" --verbose .'
-      - name: FSRT opt-in scanners (code execution, SQL injection, secret logging)
-        run: '"$FSRT" --verbose --scanners arbitrary-code-execution,sql-injection,secret-logging .'
+        run: |
+          "$FSRT" -o fsrt-default.json .
+          cat fsrt-default.json
+          jq -e '(.vulns | length) == 0 and (.errors | not)' fsrt-default.json
+      - name: FSRT secret-logging scanner
+        run: |
+          "$FSRT" --scanners secret-logging -o fsrt-secret-logging.json .
+          cat fsrt-secret-logging.json
+          jq -e '(.vulns | length) == 0 and (.errors | not)' fsrt-secret-logging.json
