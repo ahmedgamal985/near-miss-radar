@@ -44,7 +44,7 @@ jobs:
       # secret-logging, runtime-version. Defaults are all but secret-logging, so run both. Fail on any finding.
       - name: FSRT default scanners
         run: |
-          "$FSRT" -o fsrt-default.json .
+          "$FSRT" --verbose -o fsrt-default.json . 2> fsrt-default.log; grep -E "run_checker|WARN no resolver|error while" fsrt-default.log || true
           cat fsrt-default.json
           jq -e '(.vulns | length) == 0 and (.errors | not)' fsrt-default.json
       - name: FSRT secret-logging scanner

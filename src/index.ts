@@ -34,61 +34,66 @@ import { guard, resolverHandlers, type ResolverName } from './backend/resolvers'
 import { purgeOldReports, reassessAll, requeuePending, syncFixingRisks, topRisksText } from './backend/sweep';
 
 // ---- Custom UI resolvers ----
-const resolver = new Resolver();
-const RESOLVERS: ResolverName[] = [
-  'bootstrap',
-  'radar',
-  'riskStory',
-  'startFix',
-  'dismiss',
-  'reopen',
-  'briefing',
-  'siteSettings',
-  'serviceDesks',
-  'requestTypes',
-  'saveSite',
-  'qrCodes',
-  'rotateToken',
-  'loadDemo',
-  'removeDemo',
-  'setupCheck',
-  'confluenceSpaces',
-  'publishReport',
-  'quickSetup',
-  'riskContext',
-  'fixPhotos',
-  'sitePlan',
-  'saveSitePlan',
-  'proceduresPage',
-  'saveProceduresPage',
-  'createStarterProcedures',
-];
-for (const name of RESOLVERS) {
-  resolver.define(name, async (req) => {
-    const ctx = req.context as { accountId?: string; cloudId?: string };
-    const accountId = ctx.accountId ?? 'unknown';
-    const deps = {
-      repo: await getRepo(),
-      jira: await getJira(),
-      now,
-      userHas,
-      intakeBaseUrl,
-      enqueueReport,
-      log,
-      confluence: confluenceAsUser,
-      quickSetup: quickSetupAsUser,
-      graph: () => teamworkGraphAsUser(ctx.cloudId),
-      procedures: proceduresStore,
-      pageTitle: confluencePageTitleAsUser,
-      issuePhoto: issuePhotoAsUser,
-      sitePlans: sitePlanStore,
-      jsmAvailable: jsmAvailableAsUser,
-      allowAppRequests: allowAppToFileRequestsAsUser,
-    };
-    const handlers = resolverHandlers(deps, () => accountId);
-    return guard(deps, name, () => (handlers[name] as (p: unknown) => Promise<unknown>)(req.payload));
-  });
+// Every permission check happens inside the handler (see backend/resolvers.ts), behind guard().
+interface ResolverRequest {
+  payload: unknown;
+  context: unknown;
 }
+
+async function runResolver(name: ResolverName, req: ResolverRequest) {
+  const ctx = req.context as { accountId?: string; cloudId?: string };
+  const accountId = ctx.accountId ?? 'unknown';
+  const deps = {
+    repo: await getRepo(),
+    jira: await getJira(),
+    now,
+    userHas,
+    intakeBaseUrl,
+    enqueueReport,
+    log,
+    confluence: confluenceAsUser,
+    quickSetup: quickSetupAsUser,
+    graph: () => teamworkGraphAsUser(ctx.cloudId),
+    procedures: proceduresStore,
+    pageTitle: confluencePageTitleAsUser,
+    issuePhoto: issuePhotoAsUser,
+    sitePlans: sitePlanStore,
+    jsmAvailable: jsmAvailableAsUser,
+    allowAppRequests: allowAppToFileRequestsAsUser,
+  };
+  const handlers = resolverHandlers(deps, () => accountId);
+  return guard(deps, name, () => (handlers[name] as (p: unknown) => Promise<unknown>)(req.payload));
+}
+
+// Written out one by one (not in a loop) so static analysis, such as Atlassian's FSRT
+// scanner, can trace every resolver. test/index.resolvers.test.ts checks none is missing.
+const resolver = new Resolver();
+resolver.define('bootstrap', (req) => runResolver('bootstrap', req));
+resolver.define('radar', (req) => runResolver('radar', req));
+resolver.define('riskStory', (req) => runResolver('riskStory', req));
+resolver.define('startFix', (req) => runResolver('startFix', req));
+resolver.define('dismiss', (req) => runResolver('dismiss', req));
+resolver.define('reopen', (req) => runResolver('reopen', req));
+resolver.define('briefing', (req) => runResolver('briefing', req));
+resolver.define('siteSettings', (req) => runResolver('siteSettings', req));
+resolver.define('serviceDesks', (req) => runResolver('serviceDesks', req));
+resolver.define('requestTypes', (req) => runResolver('requestTypes', req));
+resolver.define('saveSite', (req) => runResolver('saveSite', req));
+resolver.define('qrCodes', (req) => runResolver('qrCodes', req));
+resolver.define('rotateToken', (req) => runResolver('rotateToken', req));
+resolver.define('loadDemo', (req) => runResolver('loadDemo', req));
+resolver.define('removeDemo', (req) => runResolver('removeDemo', req));
+resolver.define('setupCheck', (req) => runResolver('setupCheck', req));
+resolver.define('confluenceSpaces', (req) => runResolver('confluenceSpaces', req));
+resolver.define('publishReport', (req) => runResolver('publishReport', req));
+resolver.define('quickSetup', (req) => runResolver('quickSetup', req));
+resolver.define('riskContext', (req) => runResolver('riskContext', req));
+resolver.define('fixPhotos', (req) => runResolver('fixPhotos', req));
+resolver.define('sitePlan', (req) => runResolver('sitePlan', req));
+resolver.define('saveSitePlan', (req) => runResolver('saveSitePlan', req));
+resolver.define('proceduresPage', (req) => runResolver('proceduresPage', req));
+resolver.define('saveProceduresPage', (req) => runResolver('saveProceduresPage', req));
+resolver.define('createStarterProcedures', (req) => runResolver('createStarterProcedures', req));
 export const handler = resolver.getDefinitions();
 
 // ---- Product events ----
