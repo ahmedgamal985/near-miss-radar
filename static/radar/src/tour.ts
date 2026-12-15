@@ -24,6 +24,35 @@ export function markTour(step: TourStep): void {
   if (!s.done.includes(step)) save({ ...s, done: [...s.done, step] });
 }
 
+/**
+ * The worker-page step ticks only once a report has really arrived: opening the page saves the
+ * site's report count, and the step is done when the Radar shows more reports than that.
+ */
+const QR_KEY = 'nmr-tour-qr-v1';
+
+export function startQrStep(siteId: string, reportCount: number): void {
+  try {
+    localStorage.setItem(QR_KEY, JSON.stringify({ siteId, reportCount }));
+  } catch {
+    /* storage blocked: the step can still be ticked by hand */
+  }
+}
+
+/** True once the step was started and the site now has a report it didn't have then. */
+export function qrStepArrived(siteId: string, reportCount: number): boolean {
+  const started = qrStepStarted(siteId);
+  return started !== null && reportCount > started;
+}
+
+export function qrStepStarted(siteId: string): number | null {
+  try {
+    const raw = JSON.parse(localStorage.getItem(QR_KEY) ?? 'null') as { siteId?: string; reportCount?: number } | null;
+    return raw?.siteId === siteId && typeof raw.reportCount === 'number' ? raw.reportCount : null;
+  } catch {
+    return null;
+  }
+}
+
 export function setTourHidden(hidden: boolean): void {
   save({ ...tourState(), hidden });
 }

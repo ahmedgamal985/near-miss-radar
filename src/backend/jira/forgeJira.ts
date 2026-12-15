@@ -137,6 +137,17 @@ export class ForgeJira implements JiraPort, IntakeJiraPort {
     await check(res, 'Close task');
   }
 
+  /** Summaries of issues in a project that carry every one of the labels (at most 50). */
+  async summariesWithLabels(projectKey: string, labels: string[]): Promise<string[]> {
+    const quote = (s: string) => `"${s.replace(/["\\]/g, '')}"`;
+    const jql = [`project = ${quote(projectKey)}`, ...labels.map((l) => `labels = ${quote(l)}`)].join(' AND ');
+    const res = await this.api.requestJira(this.r`/rest/api/3/search/jql?jql=${jql}&fields=summary&maxResults=50`, {
+      headers: { Accept: 'application/json' },
+    });
+    const body = (await (await check(res, 'Search issues')).json()) as { issues?: Array<{ fields?: { summary?: string } }> };
+    return (body.issues ?? []).map((i) => i.fields?.summary ?? '').filter(Boolean);
+  }
+
   async addInternalComment(issueKey: string, text: string): Promise<void> {
     // The sd.public.comment property makes this an internal note in JSM; elsewhere it's a normal comment.
     const res = await this.api.requestJira(this.r`/rest/api/3/issue/${issueKey}/comment`, {

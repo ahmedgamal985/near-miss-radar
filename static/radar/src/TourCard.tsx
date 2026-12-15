@@ -1,7 +1,7 @@
 import { router } from '@forge/bridge';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api } from './api';
-import { setTourHidden, tourState, markTour, type TourStep } from './tour';
+import { setTourHidden, tourState, markTour, qrStepArrived, qrStepStarted, startQrStep, type TourStep } from './tour';
 import type { RadarView } from './types';
 import { Icon } from './ui';
 
@@ -16,7 +16,17 @@ interface Step {
 export function TourCard({ radar, onOpenRisk }: { radar: RadarView; onOpenRisk: (clusterId: string) => void }) {
   const [state, setState] = useState(tourState);
   const [error, setError] = useState<string | null>(null);
+  const reportCount = radar.kpis.reports7d;
+  const siteId = radar.site.id;
+  // The Radar refreshes on its own; the worker-page step ticks when the new report shows up.
+  useEffect(() => {
+    if (!tourState().done.includes('qr') && qrStepArrived(siteId, reportCount)) {
+      markTour('qr');
+      setState(tourState());
+    }
+  }, [siteId, reportCount]);
   if (!radar.site.isDemo || state.hidden) return null;
+  const qrWaiting = qrStepStarted(siteId) !== null && !state.done.includes('qr');
 
   const gate = radar.risks.find((r) => r.zoneName === 'Gate 4') ?? radar.risks[0];
   const refresh = () => setState(tourState());
@@ -35,14 +45,17 @@ export function TourCard({ radar, onOpenRisk }: { radar: RadarView; onOpenRisk: 
     {
       id: 'qr',
       title: 'Report a hazard like a worker',
-      text: "The QR page opens in the phone's language (try Arabic, Hindi or Tagalog from the menu). Your report joins the story within seconds.",
+      text: qrWaiting
+        ? 'Send a report from the worker page. This step ticks itself once your report arrives here.'
+        : "The QR page opens in the phone's language (try Arabic, Hindi or Tagalog from the menu). Your report joins the story within seconds.",
       action: {
-        label: 'Open the worker page',
+        label: qrWaiting ? 'Open the worker page again' : 'Open the worker page',
         run: async () => {
           try {
             const links = await api.qrCodes(radar.site.id);
             const zone = links.zones.find((z) => z.name === 'Gate 4') ?? links.zones[0];
-            markTour('qr');
+            // Keep the first baseline if the page is opened twice: a report sent in between still counts.
+            if (qrStepStarted(siteId) === null) startQrStep(siteId, reportCount);
             refresh();
             void router.open(zone ? zone.url : links.site);
           } catch (e) {

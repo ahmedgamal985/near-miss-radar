@@ -109,8 +109,12 @@ export class FakeJira implements JiraPort {
   async createIssue(input: CreateIssueInput) {
     this.created.push(input);
     const id = String(++this.seq);
-    this.add({ id, key: `SAFE-${id}`, issueTypeName: input.issueTypeName, labels: input.labels ?? [], summary: input.summary });
+    this.add({ id, key: `SAFE-${id}`, projectKey: input.projectKey, issueTypeName: input.issueTypeName, labels: input.labels ?? [], summary: input.summary });
     return { id, key: `SAFE-${id}` };
+  }
+  async summariesWithLabels(projectKey: string, labels: string[]) {
+    const unique = new Set(this.issues.values());
+    return [...unique].filter((i) => i.projectKey === projectKey && labels.every((l) => i.labels.includes(l))).map((i) => i.summary);
   }
   async markDone(key: string) {
     const issue = this.issues.get(key);

@@ -191,6 +191,27 @@ describe('demo site end to end', () => {
     expect(past.statusCategory).toBe('done');
   });
 
+  it('reuses the demo fix work after "Remove demo site", instead of piling up copies', async () => {
+    const jira = new FakeJira();
+    const target = { projectKey: 'SAFE', serviceDeskId: '1', requestTypeId: '10' };
+    const deps = { repo, jira, enqueue: async () => {}, now: () => NOW, context: jira, assigneeAccountId: 'acc-admin' };
+    const first = await seedDemo(deps, target);
+    await repo.deleteSiteData(first.siteId); // what "Remove demo site" does: the Jira work stays
+    jira.created.length = 0;
+    const again = await seedDemo(deps, target);
+    expect(again.created).toBeGreaterThan(0); // the reports are filed again
+    expect(jira.created).toHaveLength(0); // the three fix tasks are already there
+  });
+
+  it('still creates the fix work when the lookup fails', async () => {
+    const jira = new FakeJira();
+    jira.summariesWithLabels = async () => {
+      throw new Error('search unavailable');
+    };
+    await seedDemo({ repo, jira, enqueue: async () => {}, now: () => NOW, context: jira }, { projectKey: 'SAFE', serviceDeskId: '1', requestTypeId: '10' });
+    expect(jira.created).toHaveLength(3);
+  });
+
   it('keeps zone positions on the site plan, and the demo zones come placed', async () => {
     const rec = await saveSiteSettings(repo, { ...baseInput, zones: [{ name: 'Press line', plan: { x: 12.345, y: 150 } }] }).catch((e) => e);
     expect(rec).toBeInstanceOf(ValidationError); // off the plan

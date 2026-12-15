@@ -207,7 +207,11 @@ export interface DemoDeps {
 export interface DemoContextPort {
   createIssue(input: CreateIssueInput): Promise<{ id: string; key: string }>;
   markDone(issueKey: string): Promise<void>;
+  /** Summaries of issues in the project carrying all these labels (finds demo fix work left by an earlier demo). */
+  summariesWithLabels?(projectKey: string, labels: string[]): Promise<string[]>;
 }
+
+export const DEMO_LABEL = 'near-miss-demo';
 
 /**
  * Fix work that already exists in the demo space. Teamwork Graph reads it back, so the risk
@@ -234,14 +238,17 @@ export const DEMO_CONTEXT_TASKS: Array<{ summary: string; description: string; d
 ];
 
 async function createDemoContext(port: DemoContextPort, projectKey: string, assigneeAccountId: string | undefined): Promise<void> {
+  // "Remove demo site" keeps the Jira work (it belongs to the space), so a demo loaded again
+  // reuses the fix work that's already there instead of adding another copy of each task.
+  const existing = new Set(await port.summariesWithLabels?.(projectKey, [FIX_TASK_LABEL, DEMO_LABEL]).catch(() => []) ?? []);
   await Promise.allSettled(
-    DEMO_CONTEXT_TASKS.map(async (t) => {
+    DEMO_CONTEXT_TASKS.filter((t) => !existing.has(t.summary)).map(async (t) => {
       const issue = await port.createIssue({
         projectKey,
         issueTypeName: 'Task',
         summary: t.summary,
         descriptionText: t.description,
-        labels: [FIX_TASK_LABEL, 'near-miss-demo'],
+        labels: [FIX_TASK_LABEL, DEMO_LABEL],
         ...(assigneeAccountId ? { assigneeAccountId } : {}),
       });
       if (t.done) await port.markDone(issue.key);
