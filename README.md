@@ -19,7 +19,7 @@ Built for **Codegeist 2026: Apps for Specialized Industries**.
 - **Proof, not promises.** A fix task can't close the risk without a photo; the risk story then shows the hazard as reported next to the photo of the fix.
 - **The worker closes the loop.** The reporter's status page says "Fixed. Thank you." and, if the hazard is back, one tap on "Yes, it's still there" reopens the risk as a recurrence.
 - **The real site plan.** Admins upload a plan image and place each zone; the Radar pins every zone's risk where it is.
-- **Rovo agent and MCP server** with four read-only tools, filtered by the asking user's permissions, plus an open-source agent skill ([SKILL.md](skills/near-miss-radar/SKILL.md)).
+- **Rovo agent and MCP server** with four read-only tools, filtered by the asking user's permissions, plus an open-source agent skill ([SKILL.md](skills/near-miss-radar/SKILL.md), [MIT](skills/near-miss-radar/LICENSE); the license covers the skill folder only).
 
 ## How it works
 
